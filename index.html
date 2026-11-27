@@ -267,13 +267,21 @@
       font-display: swap;
     }
     .teaser-coming {
-      margin: 6px 0 0;
+      margin: 8px 0 0;
       color: #e8c547;
       font-family: "Neckless Starways", cursive, sans-serif;
-      font-size: 0.95rem;
+      font-size: clamp(1.7rem, 8vw, 2.32rem);
       font-weight: normal;
       letter-spacing: 0.02em;
       line-height: 1.2;
+      text-align: center;
+      width: 100%;
+      -webkit-text-stroke: 1px #000;
+      paint-order: stroke fill;
+      text-shadow: -1px 0 0 #000, 1px 0 0 #000, 0 -1px 0 #000, 0 1px 0 #000;
+    }
+    @media (min-width: 901px) {
+      .teaser-coming { grid-column: 1 / -1; font-size: 2.32rem; }
     }
     .hero-proof.champ { margin: 18px 0 6px; font-size: .92rem; }
     .hero-proof.champ a { display: inline-block; color: var(--ink); text-decoration: none; border-left: 3px solid #e8c547; padding: 2px 0 2px 12px; }
@@ -379,8 +387,8 @@
         <!-- CHAMPION BADGE: update after the 2026 @TeslaLightShows Creator Games results (e.g. "3× Champion" or "2× Champion") -->
         <p class="hero-proof champ"><a href="/origin.html"><strong>🏆 2× Defending Champion</strong> · @TeslaLightShows Creator Games<span class="champ-sub">S3XY winner 2024 (Model 3) · Cybertruck Division GOAT 2025</span></a></p>
         <p class="meta">Marietta, GA · Husband, dad of 2 · <a href="#lab">Meet TANK</a> · <a href="https://youtu.be/0uUni5_J3Cc" target="_blank" rel="noopener noreferrer">Look INSIDE The Lab!</a></p>
-        <p class="teaser-coming">BIG things coming</p>
         </div>
+        <p class="teaser-coming">BIG things coming</p>
         <aside class="hero-side" aria-label="Featured">
           <div class="human-stamp hero-stamp" role="img" aria-label="Made by humans, for humans"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#7AD1FF" stroke-width="1.5"/><path d="M12 7.2c1.4 0 2.4 1 2.4 2.3S13.4 11.9 12 11.9 9.6 10.8 9.6 9.5 10.6 7.2 12 7.2zm-4.2 9.6c.5-2.2 2.2-3.6 4.2-3.6s3.7 1.4 4.2 3.6" fill="none" stroke="#7AD1FF" stroke-width="1.5" stroke-linecap="round"/></svg><span>Made by Humans<small>For Humans</small></span></div>
         </aside>
