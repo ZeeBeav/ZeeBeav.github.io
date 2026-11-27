@@ -266,7 +266,9 @@
       font-style: normal;
       font-display: swap;
     }
+    .hero-main { order: 1; }
     .teaser-coming {
+      order: 2;
       margin: 8px 0 0;
       color: #e8c547;
       font-family: "Neckless Starways", cursive, sans-serif;
@@ -280,8 +282,10 @@
       paint-order: stroke fill;
       text-shadow: -1px 0 0 #000, 1px 0 0 #000, 0 -1px 0 #000, 0 1px 0 #000;
     }
+    .hero-side { order: 3; }
     @media (min-width: 901px) {
-      .teaser-coming { grid-column: 1 / -1; font-size: 2.32rem; }
+      .hero-side { order: 2; }
+      .teaser-coming { order: 3; grid-column: 1 / -1; font-size: 2.32rem; }
     }
     .hero-proof.champ { margin: 18px 0 6px; font-size: .92rem; }
     .hero-proof.champ a { display: inline-block; color: var(--ink); text-decoration: none; border-left: 3px solid #e8c547; padding: 2px 0 2px 12px; }
