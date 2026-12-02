@@ -144,6 +144,29 @@
     .tesla-referral.ref-pill .ref-label { color: #F5E6A3; font-weight: 600; }
     .tesla-referral.ref-pill:hover, .tesla-referral.ref-pill:focus-visible { color: #F5E6A3; border-color: #F5E6A3; background: rgba(232,197,71,.2); box-shadow: 0 0 16px rgba(232,197,71,.7); outline: none; }
     @media (prefers-reduced-motion: reduce) { .tesla-referral.ref-pill { transition: none; } }
+    .ref-group.ref-pill {
+      position: static; transform: none; left: auto; top: auto;
+      display: inline-flex; align-items: center; flex-wrap: nowrap; gap: 6px;
+      margin: 6px 0 12px; padding: 5px 12px;
+      border: 2px solid #e8c547; border-radius: 999px;
+      color: #e8c547; background: rgba(232,197,71,.12);
+      font-weight: 700; font-size: .85rem; line-height: 1.2;
+      white-space: nowrap; box-shadow: 0 0 10px rgba(232,197,71,.45);
+      transition: box-shadow .2s, background .2s;
+    }
+    header .ref-group.header-ref { margin: 0 10px 0 auto; flex-shrink: 1; min-width: 0; }
+    .ref-group .ref-group-label { color: #F5E6A3; font-weight: 600; }
+    .ref-group .ref-amp { color: #F5E6A3; font-weight: 600; }
+    .ref-group a { color: #e8c547; text-decoration: none; font-weight: 700; }
+    .ref-group a:hover, .ref-group a:focus-visible { color: #F5E6A3; text-decoration: underline; outline: none; }
+    @media (prefers-reduced-motion: reduce) { .ref-group.ref-pill { transition: none; } }
+    @media (max-width: 560px) {
+      header .header-ref .ref-group-label { display: none; }
+      header .ref-group.header-ref { padding: 5px 10px; font-size: .72rem; gap: 5px; margin-right: 8px; }
+    }
+    @media (max-width: 380px) {
+      header .ref-group.header-ref { font-size: .68rem; padding: 4px 8px; gap: 4px; margin-right: 4px; }
+    }
     /* header size bump */
     @media (min-width: 561px) {
       .brand img { height: 36px; }
@@ -193,7 +216,7 @@
         <a class="brand" href="https://zeebeav.com/">
           <img src="https://zeebeav.com/ZeeBeavs_Blackfont.png" alt="ZEEBEAV" />
         </a>
-        <a class="tesla-referral ref-pill header-ref" href="https://ts.la/pete95940" target="_blank" rel="noopener"><span class="ref-label">Buying a Tesla?</span> Use my referral →</a>
+        <div class="ref-group ref-pill header-ref"><span class="ref-group-label">Referrals:</span> <a href="https://ts.la/pete95940" target="_blank" rel="noopener">Tesla</a> <span class="ref-amp">&amp;</span> <a href="https://grok.com/refer/bot?code=A7CV8TZ79JPP" target="_blank" rel="noopener">Grok Bot 🤖</a></div>
         <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">Menu</button>
         <div class="nav-links">
           <a href="https://zeebeav.com/origin.html">Origin</a>
@@ -291,7 +314,7 @@
         <a href="https://www.youtube.com/@zeebeav" target="_blank" rel="noopener">YouTube</a>
         <a href="https://www.instagram.com/zeebeav/" target="_blank" rel="noopener">Instagram</a>
       </div>
-      <a class="tesla-referral ref-pill" href="https://ts.la/pete95940" target="_blank" rel="noopener"><span class="ref-label">Buying a Tesla?</span> Use my referral →</a>
+      <div class="ref-group ref-pill"><span class="ref-group-label">Referrals:</span> <a href="https://ts.la/pete95940" target="_blank" rel="noopener">Tesla</a> <span class="ref-amp">&amp;</span> <a href="https://grok.com/refer/bot?code=A7CV8TZ79JPP" target="_blank" rel="noopener">Grok Bot 🤖</a></div>
       <div><div class="human-stamp" role="img" aria-label="Made by humans, for humans"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#7AD1FF" stroke-width="1.5"/><path d="M12 7.2c1.4 0 2.4 1 2.4 2.3S13.4 11.9 12 11.9 9.6 10.8 9.6 9.5 10.6 7.2 12 7.2zm-4.2 9.6c.5-2.2 2.2-3.6 4.2-3.6s3.7 1.4 4.2 3.6" fill="none" stroke="#7AD1FF" stroke-width="1.5" stroke-linecap="round"/></svg><span>Made by Humans<small>For Humans</small></span></div></div>
       <nav class="jump" aria-label="Homepage sections">
         <a href="https://zeebeav.com/origin.html">Origin</a>
