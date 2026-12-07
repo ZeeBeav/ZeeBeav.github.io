@@ -6310,5 +6310,37 @@ setTimeout(watch, 200);
   #pg-title{padding-right:0!important}
 }
 </style>
+
+<style id="ship-229-cover-cta">
+/* 229: on short desktop windows the cover CTAs ("Start the hunt", "Photo timeline")
+   sat under the bottom nav or below the fold. Park them in the empty space under
+   the Gobble Jog polaroid, anchored to that polaroid, only when the window is short.
+   Tall desktops (e.g. 1920x937) and phone (<1024) keep the in-flow buttons.
+   The swipe hint stays in the flow and is hidden here only because that slot is
+   the button slot; it was already under the nav on these short windows. */
+@media (min-width:1024px) and (max-height:885px){
+  #pg-title figure.cover-slot{ anchor-name: --coverpol; }
+  body[data-on="title"] #pg-title .tstart{
+    position: absolute !important;
+    position-anchor: --coverpol;
+    top: calc(anchor(bottom) + 6px) !important;
+    left: anchor(left) !important;
+    right: auto !important;
+    width: anchor-size(width) !important;
+    bottom: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 5 !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    align-content: flex-start !important;
+    gap: 8px !important;
+    box-sizing: border-box !important;
+  }
+  body[data-on="title"] #pg-title .thint{ display: none !important; }
+}
+</style>
 </body>
 </html>
