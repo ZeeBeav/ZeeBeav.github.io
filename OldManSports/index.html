@@ -5450,6 +5450,29 @@ function placeRail(){
   rail.style.setProperty('left','auto','important');
   var vw=document.documentElement.clientWidth||innerWidth;
   var vh=innerHeight;
+  /* 225: phone uses the compact 1/6 button; do not shrink the wrap for a full rail. */
+  if(vw<768){
+    if(wrap){
+      wrap.style.removeProperty('padding-right');
+      wrap.style.removeProperty('margin-right');
+      wrap.style.removeProperty('margin-left');
+      wrap.style.removeProperty('width');
+      wrap.style.removeProperty('max-width');
+    }
+    rail.classList.add('rail-compact');
+    rail.classList.remove('rail-flush');
+    rail.style.setProperty('top','max(10px, env(safe-area-inset-top, 0px))','important');
+    rail.style.setProperty('right','max(8px, env(safe-area-inset-right, 0px))','important');
+    rail.style.setProperty('bottom','auto','important');
+    rail.style.setProperty('height','auto','important');
+    var navP=document.getElementById('pgnav');
+    if(navP){
+      document.documentElement.style.setProperty('--navh', Math.ceil(navP.getBoundingClientRect().height)+'px');
+    }
+    placeNav();
+    return;
+  }
+  rail.classList.remove('rail-compact');
   var nav=document.getElementById('pgnav');
   var navTop=nav?nav.getBoundingClientRect().top:vh;
   var GAP=10;
@@ -5720,6 +5743,226 @@ if(window.__ship224run){
 }
 })();
 
+</script>
+
+
+<style id="ship-225-phone-rail">
+/* 225: below desktop, restore the compact 1/6 skull button; keep the wrap centered;
+   keep cover content above the bottom nav. Desktop rail (213/215) is unchanged. */
+@media (max-width:767px){
+  #railtog{
+    display:flex!important;
+    visibility:visible!important;
+    opacity:1!important;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:2px;
+    width:48px;
+    min-width:44px;
+    min-height:44px;
+    padding:5px 0 4px;
+    background:rgba(10,12,40,.92);
+    border:1.5px solid rgba(209,107,255,.7);
+    border-radius:14px;
+    color:#fff;
+    font:inherit;
+    cursor:pointer;
+    box-shadow:0 6px 18px rgba(0,0,0,.5),0 0 14px rgba(155,107,255,.35);
+    z-index:210;
+  }
+  #railtog .rail-bars{display:none!important}
+  #railtog .rn, #railnum{
+    display:block!important;
+    position:static!important;
+    width:auto!important;height:auto!important;
+    overflow:visible!important;
+    clip:auto!important;
+    clip-path:none!important;
+    font:700 .66rem/1 var(--sans),system-ui,sans-serif!important;
+    letter-spacing:.08em;
+    color:#fff!important;
+    margin:0;
+    padding:1px 0 0;
+  }
+  #railtog .rail-sk, #railtog .rail-sk svg, #railtog .sk{
+    display:block!important;
+    width:30px;height:auto;
+    max-width:30px;
+    opacity:1!important;
+  }
+  #rail, #rail.rail-compact, #rail.rail-flush{
+    width:auto!important;
+    height:auto!important;
+    overflow:visible!important;
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+  }
+  #rail .rail-bubble,
+  #rail .rail-ends,
+  #raillist{
+    display:none!important;
+    visibility:hidden!important;
+    opacity:0!important;
+    pointer-events:none!important;
+  }
+  .wrap{
+    margin-left:auto!important;
+    margin-right:auto!important;
+    padding-left:max(4px, env(safe-area-inset-left, 0px))!important;
+    padding-right:max(4px, env(safe-area-inset-right, 0px))!important;
+  }
+  #pgs > .pg{
+    padding-bottom:calc(var(--navh, 80px) + env(safe-area-inset-bottom, 0px) + 12px)!important;
+    box-sizing:border-box;
+  }
+}
+
+@media (max-width:767px){
+  /* keep the wrap centered with modest equal gutters; don't pinch the column or the title wraps into the nav */
+  .wrap{
+    width:calc(100% - 16px)!important;
+    max-width:none!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    padding-left:8px!important;
+    padding-right:8px!important;
+  }
+  /* leave a corner for the compact button so the kicker doesn't run under it */
+  /* only the top kicker shares a row with the compact button */
+  #pg-title > .kicker{
+    padding-right:52px!important;
+    box-sizing:border-box;
+  }
+  /* compact the cover stack so buttons and the 'Tap or hover' line stay above the nav */
+  #pg-title .hooks{gap:6px!important;margin-bottom:4px!important}
+  #pg-title a.hook{min-height:0!important;padding:4px 0!important}
+  #pg-title a.hook img, #pg-title a.hook .hook-ph{width:48px!important;height:48px!important;flex-basis:48px!important}
+  #pg-title .tstart{margin-top:4px!important;padding-bottom:0!important}
+  #pg-title .tgo, #pg-title a.tgo, #pg-title a.tgo-alt{min-height:44px!important;margin:0 0 6px!important}
+  #pg-title .thint{margin:0 0 6px!important;padding-bottom:0!important}
+  #pg-title .tag{margin:0 0 10px!important;position:relative;z-index:1}
+  #pg-title .cover-slot, #pg-title header .polaroid{margin-top:8px!important}
+}
+</style>
+
+<script id="ship-225-phone-js">
+(function(){
+if(window.__ship225phone) return; window.__ship225phone=1;
+function isPhone(){ return (document.documentElement.clientWidth||innerWidth) < 768; }
+function updateCompact(a){
+  var tog=document.getElementById('railtog');
+  var num=document.getElementById('railnum');
+  var links=[].slice.call(document.querySelectorAll('#raillist > li > a'));
+  var n = (typeof a === 'number') ? a : links.findIndex(function(l){return l.classList.contains('cur');});
+  if(num) num.textContent = ((n<0?0:n)+1)+'/6';
+  if(!tog) return;
+  var hold=tog.querySelector('.rail-sk');
+  if(!hold){
+    hold=document.createElement('span');
+    hold.className='rail-sk';
+    hold.setAttribute('aria-hidden','true');
+    var bars=tog.querySelector('.rail-bars');
+    if(bars&&bars.nextSibling) tog.insertBefore(hold, bars.nextSibling);
+    else tog.insertBefore(hold, tog.firstChild);
+  }
+  var src = (n>=0 && links[n]) ? links[n].querySelector('svg.sk') : (links[0]&&links[0].querySelector('svg.sk'));
+  hold.innerHTML='';
+  if(isPhone() && src) hold.appendChild(src.cloneNode(true));
+  if(!isPhone() && hold.parentNode){ /* keep the empty holder; no 7th .sk on the desktop rail */ }
+}
+window.__updateCompactRail=updateCompact;
+var _set=window.__setCh;
+window.__setCh=function(a){
+  if(_set) _set(a);
+  updateCompact(a);
+};
+updateCompact();
+
+var _place=window.__placeRail225 || null;
+/* patch placeRail by wrapping the existing one after ship-225-js defines it */
+function install(){
+  var rail=document.getElementById('rail');
+  var wrap=document.querySelector('.wrap');
+  if(!rail) return;
+  // called from our own listeners; also monkeypatch if placeRail is local.
+}
+/* Re-run after ship-225 placeRail: if phone, undo wrap shrink and pin the compact button. */
+var _plLock=false;
+function phoneLayout(){
+  if(_plLock) return;
+  _plLock=true;
+  try{
+  var rail=document.getElementById('rail');
+  var wrap=document.querySelector('.wrap');
+  var nav=document.getElementById('pgnav');
+  if(!isPhone()){
+    if(rail) rail.classList.remove('rail-compact');
+    return;
+  }
+  if(wrap){
+    wrap.style.removeProperty('width');
+    wrap.style.removeProperty('max-width');
+    wrap.style.setProperty('margin-left','auto','important');
+    wrap.style.setProperty('margin-right','auto','important');
+    wrap.style.setProperty('padding-left','8px','important');
+    wrap.style.setProperty('padding-right','8px','important');
+  }
+  if(rail){
+    rail.classList.add('rail-compact');
+    rail.classList.remove('rail-flush');
+    rail.style.setProperty('position','fixed','important');
+    rail.style.setProperty('left','auto','important');
+    rail.style.setProperty('transform','none','important');
+    rail.style.setProperty('top','max(10px, env(safe-area-inset-top, 0px))','important');
+    rail.style.setProperty('right','max(8px, env(safe-area-inset-right, 0px))','important');
+    rail.style.setProperty('bottom','auto','important');
+    rail.style.setProperty('height','auto','important');
+  }
+  if(nav){
+    var navh=Math.ceil(nav.getBoundingClientRect().height);
+    document.documentElement.style.setProperty('--navh', navh+'px');
+  }
+  if(wrap && nav && window.__ship225 && false){}
+  /* pin nav to the (now centered) wrap, same as desktop */
+  if(nav && wrap){
+    var w=wrap.getBoundingClientRect();
+    nav.style.setProperty('margin','0','important');
+    nav.style.setProperty('max-width','none','important');
+    nav.style.setProperty('box-sizing','border-box','important');
+    nav.style.setProperty('left', Math.round(w.left)+'px', 'important');
+    nav.style.setProperty('width', Math.round(w.width)+'px', 'important');
+    nav.style.setProperty('right', 'auto', 'important');
+  }
+  updateCompact();
+  } finally { _plLock=false; }
+}
+window.__phoneLayout225=phoneLayout;
+['resize','load','hashchange','orientationchange'].forEach(function(ev){
+  window.addEventListener(ev, function(){ phoneLayout(); setTimeout(phoneLayout, 50); });
+});
+setTimeout(phoneLayout, 0);
+setTimeout(phoneLayout, 80);
+setTimeout(phoneLayout, 200);
+setTimeout(phoneLayout, 450);
+/* After ship-225 placeRail runs on those same events, run again a tick later. */
+var _plLock=false,_plTO=0;
+function phoneLayoutSafe(){
+  if(_plLock) return;
+  _plLock=true;
+  try{ phoneLayout(); }
+  finally{ _plLock=false; }
+}
+if(window.MutationObserver && document.getElementById('rail')){
+  var mo=new MutationObserver(function(){
+    if(!isPhone() || _plLock) return;
+    clearTimeout(_plTO);
+    _plTO=setTimeout(phoneLayoutSafe, 0);
+  });
+  mo.observe(document.getElementById('rail'), {attributes:true, attributeFilter:['style','class']});
+}
+})();
 </script>
 </body>
 </html>
