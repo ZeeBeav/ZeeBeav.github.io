@@ -2373,7 +2373,8 @@ img, svg, video, canvas, table{ max-width: 100%; }
 }
 </style>
 </head>
-<body><div id="splash" aria-label="Intro">
+<body><!-- 219: splash cut so the site opens on the cover
+<div id="splash" aria-label="Intro">
   <div class="splash-ctrls">
     <button type="button" class="splash-skip" id="splash-skip">Skip intro</button>
     <button type="button" class="splash-mute" id="splash-mute">Mute</button>
@@ -2400,6 +2401,7 @@ img, svg, video, canvas, table{ max-width: 100%; }
   </div>
 </div>
 
+-->
 <div aria-hidden="true" id="stickers"></div>
 <div class="wrap" id="top"><svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0"><defs><lineargradient id="skg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e2f4ff"></stop><stop offset=".55" stop-color="#8fc8ff"></stop><stop offset="1" stop-color="#9b6bff"></stop></lineargradient><clippath id="skcL"><ellipse cx="33" cy="50" rx="12" ry="13"></ellipse></clippath><clippath id="skcR"><ellipse cx="67" cy="50" rx="12" ry="13"></ellipse></clippath><filter height="122%" id="spray" width="108%" x="-4%" y="-8%"><feturbulence basefrequency=".85" numoctaves="2" result="n" type="fractalNoise"></feturbulence><fedisplacementmap in="SourceGraphic" in2="n" scale="3.2"></fedisplacementmap></filter></defs></svg><div id="pgs" tabindex="-1"><div class="pg" data-ch="0" data-chname="" data-key="title" data-kind="title" data-title="" id="pg-title"><p class="kicker" data-aid="0">For my boys… circa 2010–2019</p><header class="hero" data-aid="1">
 <div>
@@ -5962,6 +5964,15 @@ if(window.MutationObserver && document.getElementById('rail')){
   });
   mo.observe(document.getElementById('rail'), {attributes:true, attributeFilter:['style','class']});
 }
+})();
+</script>
+
+<script id="ship-219-splash">
+/* 219: splash is commented out; open straight on the cover. */
+(function(){
+  window.__splashState = function(){};
+  var h = location.hash || '';
+  if(!h || h==='#' || h==='#/' || h==='#/splash' || h==='#/top') location.hash = '#/title';
 })();
 </script>
 </body>
