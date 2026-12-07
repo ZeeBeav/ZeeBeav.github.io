@@ -3330,10 +3330,20 @@ img, svg, video, canvas, table{ max-width: 100%; }
 <!-- ship-225 axis: <div class="tl-axis" aria-hidden="true"><span>2010</span><span>2011</span><span>2012</span><span>2013</span><span>2014</span><span>2015</span><span>2016</span><span>2017</span><span>2018</span></div> -->
 </div>
 </section></div>
-<div class="pg" data-ch="6" data-chname="Behind the Scenes" data-key="just-keep-moving" data-kind="jkm" data-title="Just keep moving" id="pg-just-keep-moving"><section aria-label="Just keep moving" class="jkm jkm-finale" data-aid="399"><div class="jkm-mosaic" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="img/ph-spartan-fire-jump.jpg"/><img alt="" decoding="async" loading="lazy" src="img/king-mud.jpg"/><img alt="" decoding="async" loading="lazy" src="img/ph-utmb-result.jpg"/><img alt="" decoding="async" loading="lazy" src="img/ph-COVER-family-gobble-jog-thanksgiving-postrace.jpg"/><img alt="" decoding="async" loading="lazy" src="img/ph-dr-first-finish.jpg"/><img alt="" decoding="async" loading="lazy" src="img/ph-peach-flag.jpg"/><img alt="" decoding="async" loading="lazy" src="img/ph-ragnar-tent.jpg"/><img alt="" decoding="async" loading="lazy" src="img/ph-oe-buckle.jpg"/><img alt="" decoding="async" loading="lazy" src="img/ph-chris-selfie.jpg"/><img alt="" decoding="async" loading="lazy" src="img/ph-first-tm-odb.jpg"/><img alt="" decoding="async" loading="lazy" src="img/ph-dean-karnazes.jpg"/><img alt="" decoding="async" loading="lazy" src="img/ph-springer-stand.jpg"/></div><div class="jkm-inner"><p class="jkm-k">the family mantra</p><!-- jkm-t "Just Keep Moving" heading replaced by tattoo art (q84) -->
+<div class="pg" data-ch="6" data-chname="Behind the Scenes" data-key="just-keep-moving" data-kind="jkm" data-title="Just keep moving" id="pg-just-keep-moving"><section aria-label="Just keep moving" class="jkm jkm-finale" data-aid="399">
+<!-- ship-214 old finish copy
+<section aria-label="Just keep moving" class="jkm jkm-finale" data-aid="399"><div class="jkm-mosaic" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="img/ph-spartan-fire-jump.jpg"/><img alt="" decoding="async" loading="lazy" src="img/king-mud.jpg"/><img alt="" decoding="async" loading="lazy" src="img/ph-utmb-result.jpg"/><img alt="" decoding="async" loading="lazy" src="img/ph-COVER-family-gobble-jog-thanksgiving-postrace.jpg"/><img alt="" decoding="async" loading="lazy" src="img/ph-dr-first-finish.jpg"/><img alt="" decoding="async" loading="lazy" src="img/ph-peach-flag.jpg"/><img alt="" decoding="async" loading="lazy" src="img/ph-ragnar-tent.jpg"/><img alt="" decoding="async" loading="lazy" src="img/ph-oe-buckle.jpg"/><img alt="" decoding="async" loading="lazy" src="img/ph-chris-selfie.jpg"/><img alt="" decoding="async" loading="lazy" src="img/ph-first-tm-odb.jpg"/><img alt="" decoding="async" loading="lazy" src="img/ph-dean-karnazes.jpg"/><img alt="" decoding="async" loading="lazy" src="img/ph-springer-stand.jpg"/></div><div class="jkm-inner"><p class="jkm-k">the family mantra</p><!~~ jkm-t "Just Keep Moving" heading replaced by tattoo art (q84) ~~>
 <p class="jkm-close">Boys — life is a run. The mud, the miles, the long nights, and the friends make it fun. It's tattooed on your mom's forearm for a reason.</p>
 <div class="jkm-glow"><img class="jkm-art" src="img/jkm-tattoo-white.png" alt="Four linked hearts and the words just keep moving, line art of a tattoo" width="900" height="300"/></div>
 <p class="jkm-final">Just Keep MOVING....</p><a class="jkm-home" href="#/title"><span>Back to the start</span></a> <a class="inlink" href="#/timeline">Walk the photo timeline</a></div></section><a class="chnext" data-aid="400" href="#/title"><span class="cnk">That’s the run</span><span class="cnt">Back to the top</span><span class="cns">go again ↑</span></a></div>
+
+-->
+<div class="jkm-inner">
+<p class="jkm-letter">Boys — life is a Journey... the gritty mud, the endless miles, the long cold nights, and the countless friends you make along the way make it fun. It's tattooed on your mom's forearm for a reason tho....</p>
+<a class="jkm-home" href="#/title"><span>Back to the start</span></a>
+</div>
+</section>
+</div>
 <div class="pg" data-ch="6" data-chname="Behind the Scenes" data-key="fine-print" data-kind="foot" data-title="The fine print" id="pg-fine-print"><footer class="foot" data-aid="401">
 <!-- OLD footer sources/method paragraph kept above in bak-20261205-1517 -->
 <p>Photos are Dad's. The numbers draw on his watch, official results, his Spartan profile, the GORUCK Class 007 recap, a 2014 Catamount Games review, and a later Run Bum note on five-ultra jackets. Fastest mile / 5K / 10K / half / marathon are GPS rolling efforts or a named time trial from mid-2013 through April 2019; 50K and 50 mile are official race results. The 100-mile PR is the 2014 Operation Endurance 24-hour (official 101.592 miles, inside 24 hours). Western States times stay official finishes. Leadville 2017 is a DNF (watch to the Winfield turnaround). Travel miles are straight-line estimates, round trip from downtown Atlanta, one trip per attendance. Made by Grok Bot on December 5, 2026.</p>
@@ -4902,21 +4912,46 @@ if(rail && window.MutationObserver){
 }
 #rail{
   position:fixed!important;
-  top:max(10px, env(safe-area-inset-top, 0px))!important;
-  right:max(8px, env(safe-area-inset-right, 0px))!important;
   left:auto!important;
-  bottom:auto!important;
   transform:none!important;
   width:auto!important;
-  height:auto!important;
-  z-index:85!important
+  z-index:85!important;
+  display:flex!important;
+  flex-direction:column!important;
+  box-sizing:border-box
 }
 #rail.inside{position:fixed!important}
+#rail.rail-flush{
+  display:flex!important;
+  flex-direction:column!important
+}
+#rail.rail-flush .rail-bubble{
+  flex:1 1 auto!important;
+  height:100%!important;
+  min-height:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:space-between!important;
+  align-items:center!important
+}
+#rail.rail-flush #raillist{
+  flex:1 1 auto;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:space-evenly!important;
+  min-height:0
+}
 #pgnav>#rail, #pgnav #rail{
   position:fixed!important;
-  top:max(10px, env(safe-area-inset-top, 0px))!important;
-  right:max(8px, env(safe-area-inset-right, 0px))!important;
-  left:auto!important;bottom:auto!important
+  left:auto!important
+}
+@media (max-width:767px){
+  #rail:not(.rail-flush){
+    top:max(10px, env(safe-area-inset-top, 0px))!important;
+    right:max(8px, env(safe-area-inset-right, 0px))!important;
+    bottom:auto!important;
+    height:auto!important
+  }
 }
 
 /* 206: drop the 1px ice-blue ring at the bottom of the page card.
@@ -5099,6 +5134,73 @@ body[data-on="title"] #pgtitle,
   #pg-title .tgo{flex:0 1 auto}
 }
 
+/* 213: peachtree@390 was 1653px against the 1640 cap; trim page padding only, no photos dropped */
+#pgs > #pg-peachtree, #pgs > .pg#pg-peachtree{
+  padding-bottom:calc(var(--navh, 80px) + 8px)!important
+}
+#pg-peachtree .sub, #pg-peachtree section.sub{margin-bottom:0!important}
+
+/* 214: Dad's finish note, one screen, hand-lettered, no new meta */
+#pgs > #pg-just-keep-moving{
+  min-height:0!important;
+  padding-bottom:0!important;
+  margin-bottom:0!important;
+}
+#pg-just-keep-moving .jkm-finale{
+  min-height:calc(100svh - var(--navh, 92px) - 128px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-sizing:border-box;
+  padding:24px 20px 16px;
+  margin:0!important;
+}
+#pg-just-keep-moving .jkm-inner{
+  width:100%;max-width:38rem;margin:0 auto;
+  display:flex;flex-direction:column;gap:22px;
+}
+#pg-just-keep-moving .jkm-letter{
+  font-family:"ZeeBeav Tag Bold Street",ZeeBeavTagBoldStreet,ZBTBS,sans-serif;
+  font-weight:400;
+  font-size:clamp(1.28rem, 4.6vw, 2.35rem);
+  line-height:1.42;
+  letter-spacing:.04em;
+  word-spacing:.08em;
+  color:#f4efe3;
+  text-shadow:0 1px 0 rgba(0,0,0,.35);
+  margin:0;
+  padding:.1em 0 .45em;
+  overflow:visible;
+  max-width:22em;
+  text-wrap:pretty;
+}
+@media (min-width:800px){
+  #pg-just-keep-moving .jkm-letter{font-size:clamp(1.8rem, 3.1vw, 2.7rem);line-height:1.4;max-width:20em}
+}
+#pg-just-keep-moving .jkm-home,
+#pg-just-keep-moving .jkm-inner .inlink{
+  align-self:flex-start
+}
+#pg-just-keep-moving .chnext{margin-top:8px}
+
+/* The sign-off is the last page of the hunt; hide the injected next-path
+   box so the letter fits one screen and nothing collides with the nav. */
+#pg-just-keep-moving > .paths{
+  display:none!important;
+}
+
+#pg-just-keep-moving .jkm-glow{
+  margin:0;max-width:22em;
+}
+#pg-just-keep-moving .jkm-art{
+  width:min(100%, 22em);
+  height:auto;
+  display:block;
+  opacity:.95;
+}
+@media (min-width:800px){
+  #pg-just-keep-moving .jkm-glow,#pg-just-keep-moving .jkm-letter{max-width:20em}
+  #pg-just-keep-moving .jkm-art{width:min(100%, 20em)}
+}
+
 </style>
 <script id="ship-225-js">
 (function(){
@@ -5127,20 +5229,59 @@ function placeRail(){
   homeRail(rail);
   rail.classList.remove('inside');
   rail.style.setProperty('position','fixed','important');
-  rail.style.setProperty('top','max(10px, env(safe-area-inset-top, 0px))','important');
-  rail.style.setProperty('right','max(8px, env(safe-area-inset-right, 0px))','important');
-  rail.style.setProperty('left','auto','important');
-  rail.style.setProperty('bottom','auto','important');
   rail.style.setProperty('transform','none','important');
-  if(wrap){
-    var rw=rail.getBoundingClientRect();
-    var w=wrap.getBoundingClientRect();
-    var need=Math.ceil(rw.width||52)+12;
-    var room=Math.max(0, Math.round((document.documentElement.clientWidth||innerWidth)-w.right));
-    if(room<need){
-      wrap.style.paddingRight=need+'px';
-    }
+  rail.style.setProperty('left','auto','important');
+  var vw=document.documentElement.clientWidth||innerWidth;
+  var vh=innerHeight;
+  var nav=document.getElementById('pgnav');
+  var navTop=nav?nav.getBoundingClientRect().top:vh;
+  var GAP=10;
+  if(!wrap){
+    rail.style.setProperty('top','max(10px, env(safe-area-inset-top, 0px))','important');
+    rail.style.setProperty('right','max(8px, env(safe-area-inset-right, 0px))','important');
+    rail.style.setProperty('bottom','auto','important');
+    rail.style.setProperty('height','auto','important');
+    return;
   }
+  var w=wrap.getBoundingClientRect();
+  var railW=rail.getBoundingClientRect().width||52;
+  var need=Math.ceil(railW)+GAP+2;
+  var room=Math.max(0, vw-w.right);
+  /* Phone with no room outside the wrap: keep the compact top-right rail. */
+  if(vw<768 && room<need){
+    rail.classList.remove('rail-flush');
+    rail.style.setProperty('top','max(10px, env(safe-area-inset-top, 0px))','important');
+    rail.style.setProperty('right','max(8px, env(safe-area-inset-right, 0px))','important');
+    rail.style.setProperty('bottom','auto','important');
+    rail.style.setProperty('height','auto','important');
+    wrap.style.paddingRight=need+'px';
+    wrap.style.marginRight='';
+    return;
+  }
+  /* Desktop: leave a gutter so the rail can sit 8-12px outside the wrap, not at the screen edge. */
+  wrap.style.paddingRight='';
+  var gutter=need;
+  var curMarg=parseFloat(wrap.style.marginRight||'0')||0;
+  if(vw-w.right<gutter){
+    wrap.style.marginRight=gutter+'px';
+    w=wrap.getBoundingClientRect();
+  } else if(curMarg && vw-w.right>gutter+8){
+    wrap.style.marginRight='';
+    w=wrap.getBoundingClientRect();
+  }
+  railW=rail.getBoundingClientRect().width||railW;
+  var rightPx=Math.max(0, Math.round(vw-(w.right+GAP+railW)));
+  rail.style.setProperty('right', rightPx+'px', 'important');
+  /* Top stays in the wrap-top region; bottom is flush with the visible blue edge
+     (wrap bottom, or the top of the nav if the wrap extends under it). */
+  var topPx=Math.max(10, Math.round(w.top));
+  var flush=Math.min(w.bottom, navTop);
+  if(flush<=topPx+40) flush=Math.max(topPx+80, Math.min(w.bottom, vh));
+  var bottomPx=Math.max(0, Math.round(vh-flush));
+  rail.classList.add('rail-flush');
+  rail.style.setProperty('top', topPx+'px', 'important');
+  rail.style.setProperty('bottom', bottomPx+'px', 'important');
+  rail.style.setProperty('height', 'auto', 'important');
 }
 
 function hideTitleChip(){
@@ -5315,6 +5456,12 @@ boot();
 ['resize','load','hashchange','orientationchange'].forEach(function(ev){
   window.addEventListener(ev, function(){ placeRail(); hideTitleChip(); setTimeout(function(){ placeRail(); hideTitleChip(); }, 40); });
 });
+var _railScrollTick=0;
+window.addEventListener('scroll', function(){
+  if(_railScrollTick) return;
+  _railScrollTick=1;
+  requestAnimationFrame(function(){ _railScrollTick=0; placeRail(); });
+}, {passive:true});
 setTimeout(function(){ placeRail(); hideTitleChip(); }, 0);
 setTimeout(function(){ placeRail(); hideTitleChip(); }, 120);
 setTimeout(function(){ placeRail(); hideTitleChip(); }, 400);
