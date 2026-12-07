@@ -5660,7 +5660,8 @@ function renderPeek(){
   var go=b.querySelector('.tp-go');
   go.href=it.href||'#/';
   go.textContent='Go to this story';
-  go.style.display=(it.href && it.href!=='#/') ? '' : 'none';
+  var _nh=function(h){return (h||'').replace(/^#\/?/,'').replace(/\/$/,'').split('?')[0];};
+  go.style.display=(it.href && it.href!=='#/' && _nh(it.href)!==_nh(location.hash)) ? '' : 'none';
   var prev=b.querySelector('.tp-prev'), next=b.querySelector('.tp-next');
   var first=peekState.i<=0, last=peekState.i>=peekState.items.length-1;
   prev.hidden=first; next.hidden=last;
@@ -6163,23 +6164,54 @@ window.__tlScrollNudge=nudge;
 <script id="ship-218-peek-js">
 (function(){
 if(window.__ship218peek) return; window.__ship218peek=1;
-function chapterPhotos(pg){
+function normHash(h){
+  return (h||'').replace(/^#\/?/,'').replace(/\/$/,'').split('?')[0];
+}
+function pagePhotos(pg){
   var out=[], seen=Object.create(null);
   if(!pg) return out;
-  pg.querySelectorAll('figure.polaroid img, figure img, .polaroid img, .sidefig img').forEach(function(img){
-    if(img.closest('.hero, svg, .ico, .sk, button, nav, a.hook, #rail, #stickers, #tl-peek, #lb')) return;
-    var src=img.currentSrc||img.src||'';
+  var href='#/'+(pg.dataset.key||'');
+  var title=(pg.dataset.title||pg.dataset.chname||'').trim();
+  pg.querySelectorAll('figure.polaroid img, figure img, .polaroid img, .sidefig img, section img').forEach(function(img){
+    if(img.closest('svg, .ico, .sk, button, nav, a.hook, #rail, #stickers, #tl-peek, #lb')) return;
+    var src=img.currentSrc||img.src||img.getAttribute('src')||'';
     if(!src || /svg$/i.test(src)) return;
-    if(img.naturalWidth && img.naturalWidth<40) return;
-    if(seen[src]) return; seen[src]=1;
+    if(img.complete && img.naturalWidth>0 && img.naturalWidth<40) return;
+    var k=href+'|'+src;
+    if(seen[k]) return; seen[k]=1;
     var cap='';
     var fig=img.closest('figure');
     if(fig){ var fc=fig.querySelector('figcaption'); if(fc) cap=(fc.textContent||'').trim(); }
-    out.push({src:src, alt:img.alt||'', cap:cap, evcap:cap, href:'#/'+(pg.dataset.key||''), title:''});
+    out.push({src:src, alt:img.alt||'', cap:cap, evcap:title, href:href, title:title});
   });
   return out;
 }
+function chapterPhotos(pg){
+  var out=[];
+  if(!pg) return out;
+  var ch=pg.getAttribute('data-ch');
+  var pages;
+  if(ch==null || ch==='') pages=[pg];
+  else pages=[].slice.call(document.querySelectorAll('#pgs > .pg[data-ch="'+ch+'"]'));
+  if(!pages.length) pages=[pg];
+  pages.forEach(function(p){ out=out.concat(pagePhotos(p)); });
+  return out;
+}
+function syncGo(){
+  var b=document.getElementById('tl-peek');
+  if(!b) return;
+  var go=b.querySelector('.tp-go');
+  if(!go) return;
+  var href=go.getAttribute('href')||'';
+  var other=href && href!=='#/' && normHash(href)!==normHash(location.hash);
+  if(other){ b.classList.remove('hide-go'); go.style.display=''; }
+  else { go.style.display='none'; }
+}
 document.addEventListener('click', function(e){
+  if(e.target.closest && e.target.closest('#tl-peek .tp-go')){
+    if(window.__closeTlPeek) window.__closeTlPeek();
+    return;
+  }
   if(e.target.closest && e.target.closest('#tl-peek, #lb, a.tl-item, a.hook, #railtog, #rail, #pgnav')) return;
   var img=e.target.closest && e.target.closest('figure.polaroid img, figure img, .polaroid img');
   if(!img) return;
@@ -6190,13 +6222,25 @@ document.addEventListener('click', function(e){
   if(st.display==='none' || st.visibility==='hidden') return;
   var items=chapterPhotos(pg);
   if(!items.length) return;
-  var src=img.currentSrc||img.src||'';
+  var src=img.currentSrc||img.src||img.getAttribute('src')||'';
   var i=0;
-  for(var k=0;k<items.length;k++){ if(items[k].src===src){ i=k; break; } }
+  for(var k=0;k<items.length;k++){ if(items[k].src===src && normHash(items[k].href)===normHash('#/'+(pg.dataset.key||''))){ i=k; break; } }
   e.preventDefault();
   e.stopPropagation();
-  if(window.__openPeekItems) window.__openPeekItems(items, i, {hideGo:true});
+  if(window.__openPeekItems) window.__openPeekItems(items, i, {hideGo:false});
+  syncGo();
 }, true);
+var mo=new MutationObserver(function(){ syncGo(); });
+function watch(){
+  var b=document.getElementById('tl-peek');
+  if(!b || b.__ship218watch) return;
+  b.__ship218watch=1;
+  mo.observe(b, {attributes:true, subtree:true, attributeFilter:['href','style','class']});
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', watch);
+else watch();
+setTimeout(watch, 0);
+setTimeout(watch, 200);
 })();
 </script>
 </body>
