@@ -6105,13 +6105,15 @@ function bind(){
     onWheel(e);
   }, {passive:false});
 
-  var downX=0, downSL=0, dragging=false;
+  var downX=0, downSL=0, dragging=false, downPid=null;
   sc.addEventListener('dragstart', function(e){ e.preventDefault(); }, true);
   function onDown(e){
     if(e.pointerType==='touch') return;
     if(e.button!=null && e.button!==0) return;
     dragging=true; dragged=false; downX=e.clientX; downSL=sc.scrollLeft;
-    try{ if(e.pointerId!=null) sc.setPointerCapture(e.pointerId); }catch(err){}
+    /* 228: capture only once a real drag starts; capturing on press retargeted
+       desktop mouse clicks to the strip, so photo clicks never opened the peek. */
+    if(e.pointerId!=null) downPid=e.pointerId;
   }
   function onMove(e){
     if(!dragging) return;
@@ -6119,12 +6121,13 @@ function bind(){
     if(x==null) return;
     var dx=x-downX;
     if(Math.abs(dx)>6){
+      if(!dragged && downPid!=null){ try{ sc.setPointerCapture(downPid); }catch(err){} }
       dragged=true;
       sc.scrollLeft=downSL-dx;
     }
   }
   function endDrag(){
-    dragging=false;
+    dragging=false; downPid=null;
     if(dragged) setTimeout(function(){ dragged=false; }, 80);
   }
   sc.addEventListener('pointerdown', onDown);
