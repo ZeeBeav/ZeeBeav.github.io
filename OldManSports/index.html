@@ -5524,7 +5524,20 @@ function placeRail(){
     }
   }
   railW=rail.getBoundingClientRect().width||railW;
-  var rightPx=Math.max(0, Math.round(vw-(w.right+GAP+railW)));
+  /* 226: keep 8px from the viewport edge so overflow-x:hidden cannot clip the rail */
+  var EDGE=8;
+  var rightPx=Math.round(vw-(w.right+GAP+railW));
+  if(rightPx<EDGE){
+    var extra=EDGE-Math.max(0,rightPx);
+    var w3=wrap.getBoundingClientRect();
+    var leftKeep=Math.round(Math.max(0,w3.left));
+    wrap.style.setProperty('margin-left',leftKeep+'px','important');
+    wrap.style.setProperty('width',Math.max(200, vw-leftKeep-Math.ceil(railW)-GAP-2-EDGE)+'px','important');
+    wrap.style.setProperty('max-width','none','important');
+    w=wrap.getBoundingClientRect();
+    rightPx=Math.round(vw-(w.right+GAP+railW));
+  }
+  rightPx=Math.max(EDGE, rightPx);
   rail.style.setProperty('right', rightPx+'px', 'important');
   /* Top stays in the wrap-top region; bottom is flush with the visible blue edge
      (wrap bottom, or the top of the nav if the wrap extends under it). */
@@ -6243,5 +6256,56 @@ setTimeout(watch, 0);
 setTimeout(watch, 200);
 })();
 </script>
+
+<style id="ship-226-cover">
+/* 226: cover title ink must clear the hook cards; Gobble Jog stays inside
+   the wrap/viewport. Desktop rail keeps its hug; leave a little room at the
+   viewport edge so overflow-x:hidden cannot clip it. Phone (<768) unchanged. */
+@media (min-width:768px){
+  #pg-title, #pg-title > .hero{
+    max-width:100%!important;
+    width:100%!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+  }
+  #pg-title{padding-right:0!important}
+  #pg-title > .hero > div,
+  #pg-title > .hero > figure,
+  #pg-title .cover-slot{
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  #pg-title h1, #pg-title .hero h1{
+    /* ZeeBeav Tag glyph boxes overflow line-height by ~0.8em; keep a clear gap above hooks */
+    margin-bottom:1.25em!important;
+    padding-bottom:0!important;
+  }
+  #pg-title .hooks{margin-top:0!important}
+  #pg-title .cover-slot,
+  #pg-title header > figure.polaroid.cover-slot{
+    justify-self:end;
+    width:auto!important;
+    max-width:calc(100% - 16px)!important;
+    margin-right:16px!important;
+  }
+}
+@media (min-width:768px) and (max-width:819px){
+  #pg-title .cover-slot,
+  #pg-title header > figure.polaroid.cover-slot{
+    max-width:calc(100% - 48px)!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    justify-self:center;
+  }
+}
+@media (min-width:1024px){
+  /* Old in-column rail padding squeezed the cover; the rail now sits outside the wrap. */
+  body[data-on="title"] #pgs,
+  body[data-on="title"] #pgwrap,
+  body[data-on="title"] .pg#pg-title,
+  #pg-title{padding-right:0!important}
+}
+</style>
 </body>
 </html>
