@@ -3353,9 +3353,9 @@ img, svg, video, canvas, table{ max-width: 100%; }
 </figure><figure class="polaroid" data-aid="391"><span class="tape"></span>
 <img alt="Dad's good friend Zitter, wearing a bandana and holding a green bottle, standing by the River Patrol and Cochran's Ford Georgia historical marker on the Chattahoochee." decoding="async" height="1200" loading="lazy" src="img/cochrans-ford.jpg" width="1600"/>
 <figcaption>Good friend Zitter at the Cochran's Ford marker on the Chattahoochee.</figcaption>
-</figure><figure class="polaroid l" data-aid="392"><span class="tape"></span>
-<img alt="A group of five people at a mountain overlook at sunset." decoding="async" height="640" loading="lazy" src="img/sunset-crew.jpg" width="960"/>
-<figcaption>A mountain overlook at sunset.</figcaption>
+</figure><figure class="polaroid l" data-aid="392" data-story="#/canadian-dr"><span class="tape"></span>
+<img alt="Five people posing arm in arm on a grassy hilltop, the Canadian Death Race." decoding="async" height="640" loading="lazy" src="img/sunset-crew.jpg" width="960"/>
+<figcaption>Canadian Death Race.</figcaption>
 </figure><figure class="polaroid r" data-aid="393"><span class="tape"></span>
 <img alt="A group in matching Wildcats shirts with purple face paint, standing on a big grass field." decoding="async" height="660" loading="lazy" src="img/duluth-team.jpg" width="960"/>
 <figcaption>Wildcats shirts and purple face paint, out on a big grass field.</figcaption>
@@ -5597,7 +5597,9 @@ function photosFor(href){
     var cap='';
     var fig=img.closest('figure');
     if(fig){ var fc=fig.querySelector('figcaption'); if(fc) cap=(fc.textContent||'').trim(); }
-    out.push({src:src, alt:img.alt||'', cap:cap});
+    /* 233: a figure can name its own story for the peek's Go to this story link */
+    var stf=fig && fig.getAttribute('data-story');
+    out.push({src:src, alt:img.alt||'', cap:cap, story:stf||''});
   });
   return out;
 }
@@ -5620,6 +5622,7 @@ function allTimelinePhotos(){
       }
     }
     ev.forEach(function(p){
+      if(p.story) href=p.story; else href=a.getAttribute('href')||'#/';
       var k=href+'|'+p.src;
       if(seen[k]) return;
       seen[k]=1;
@@ -6201,7 +6204,9 @@ function pagePhotos(pg){
     var cap='';
     var fig=img.closest('figure');
     if(fig){ var fc=fig.querySelector('figcaption'); if(fc) cap=(fc.textContent||'').trim(); }
-    out.push({src:src, alt:img.alt||'', cap:cap, evcap:title, href:href, title:title});
+    /* 233: a figure can name its own story for the peek's Go to this story link */
+    var own=(fig && fig.getAttribute('data-story')) || href;
+    out.push({src:src, alt:img.alt||'', cap:cap, evcap:title, href:own, pgkey:href, title:title});
   });
   return out;
 }
@@ -6243,7 +6248,7 @@ document.addEventListener('click', function(e){
   if(!items.length) return;
   var src=img.currentSrc||img.src||img.getAttribute('src')||'';
   var i=0;
-  for(var k=0;k<items.length;k++){ if(items[k].src===src && normHash(items[k].href)===normHash('#/'+(pg.dataset.key||''))){ i=k; break; } }
+  for(var k=0;k<items.length;k++){ if(items[k].src===src && normHash(items[k].pgkey||items[k].href)===normHash('#/'+(pg.dataset.key||''))){ i=k; break; } }
   e.preventDefault();
   e.stopPropagation();
   if(window.__openPeekItems) window.__openPeekItems(items, i, {hideGo:false});
