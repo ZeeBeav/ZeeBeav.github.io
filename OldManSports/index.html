@@ -6342,5 +6342,14 @@ setTimeout(watch, 200);
   body[data-on="title"] #pg-title .thint{ display: none !important; }
 }
 </style>
+
+<style id="ship-231-es-stickers">
+/* 231: Death Race and Endurance Society never share a page. On the Endurance Society
+   routes (chapter opener ches and endurance-society, data-ch 4) the background sticker
+   wall hides its Canadian Death Race (logo-cdr) and Georgia Death Race (logo-gdr)
+   stickers, year tags included. Nothing is deleted; other routes are unchanged. */
+body:has(#pgs > .pg.cur[data-ch="4"]) #stickers .stk:has(> img[src*="logo-cdr"]),
+body:has(#pgs > .pg.cur[data-ch="4"]) #stickers .stk:has(> img[src*="logo-gdr"]){visibility:hidden!important}
+</style>
 </body>
 </html>
