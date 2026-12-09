@@ -324,6 +324,16 @@
     .xmas-bubble .xb-line { margin:0 0 3px; color:#f4f1ea; font-size:.9rem; line-height:1.35; }
     .xmas-bubble .xb-line strong { color:#F5E6A3; }
     .xmas-bubble .btn { margin-top:8px; }
+    /* XMAS EVENT BUBBLE - TRACK 01 VIDEO (staged) */
+    .xmas-bubble { display:grid; grid-template-columns:92px minmax(0,1fr); grid-template-areas:"thumb info" "video video"; gap:12px 14px; align-items:center; }
+    .xmas-bubble .xb-thumb { grid-area:thumb; width:92px; }
+    .xmas-bubble .xb-info { grid-area:info; }
+    .xmas-bubble .xb-video { grid-area:video; justify-self:center; width:124px; text-align:center; }
+    .xmas-bubble .xb-roll { margin:0 0 4px; font-family:"ZeeBeav Tag",system-ui,sans-serif; font-weight:400; font-size:1.05rem; line-height:1.1; color:#e8c547; }
+    .xmas-bubble .xb-video video { display:block; width:100%; height:auto; aspect-ratio:9/16; object-fit:contain; border-radius:10px; border:1px solid rgba(245,230,163,.5); background:#000; }
+    .xmas-bubble .xb-patreon { display:inline-block; margin-top:6px; font-size:.78rem; line-height:1.25; color:#f4f1ea; text-decoration:underline; text-underline-offset:3px; opacity:.85; }
+    .xmas-bubble .xb-patreon:hover { opacity:1; color:#F5E6A3; }
+    @media (min-width:901px) { .xmas-bubble { display:flex; gap:18px; max-width:720px; } .xmas-bubble .xb-video { width:118px; order:-1; } .xmas-bubble .xb-thumb { width:92px; } }
     .teaser-coming {
       order: 2;
       margin: 8px 0 0;
@@ -490,6 +500,13 @@
         <p class="meta">Marietta, GA · Husband, dad of 2 · <a href="#lab">Meet TANK</a> · <a href="#inside-lab">Look INSIDE The Lab!</a></p>
         <!-- XMAS EVENT BUBBLE 2026-12-12 -->
         <aside class="xmas-bubble" aria-labelledby="xmasHead">
+          <div class="xb-video">
+            <p class="xb-roll">Roll OUT ATL</p>
+            <video muted loop autoplay playsinline preload="metadata" poster="/track01-rollout-poster.jpg" width="540" height="960" aria-label="Roll OUT ATL promo (15 seconds, muted)">
+              <source src="/track01-rollout-540.mp4" type="video/mp4" />
+            </video>
+            <a class="xb-patreon" href="https://www.patreon.com/ZeeBeav/posts/ludacris-rollout-140791450" target="_blank" rel="noopener">Get the Rollout show</a>
+          </div>
           <a class="xb-thumb" href="/xmas-lightshow-2026-flyer.jpg" target="_blank" rel="noopener" aria-label="Open the full event flyer"><img src="/xmas-lightshow-2026-flyer-thumb.jpg" width="360" height="450" alt="Worldwide Christmas Tesla Light Show flyer" loading="lazy" /></a>
           <div class="xb-info">
             <p class="xb-flag">🎄 Join Georgia Tesla owners</p>
