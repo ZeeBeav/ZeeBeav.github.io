@@ -235,6 +235,12 @@
       .popular .show-list > li { flex:0 0 78%; scroll-snap-align:start; }
       .panel { padding:16px; }
     }
+    /* HEADER REFERRAL PILL CENTERED 2026-12-12 (Pete: "center the referral link as well across the site") */
+    header nav { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; }
+    header nav > .brand { justify-self:start; }
+    header nav > .header-ref, header nav > .ref-group.header-ref { justify-self:center; margin-left:0; margin-right:0; }
+    header nav > .nav-toggle { justify-self:end; }
+    header nav > .nav-links { position:absolute; }
   </style>
 </head>
 <body>
