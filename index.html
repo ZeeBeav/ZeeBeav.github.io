@@ -583,6 +583,17 @@
     .slb-next { right:10px; top:50%; transform:translateY(-50%); }
     .slb-count { position:absolute; bottom:max(12px, env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); color:#f4f1ea; font-size:.85rem; background:rgba(0,0,0,.5); padding:2px 10px; border-radius:999px; }
     html.slb-lock, html.slb-lock body { overflow:hidden; }
+    /* BLINKY TEE ENLARGE + BUY 2026-12-13 (Pete: "tshirt shouold be clickable as well to englarge and easy to purchase") */
+    #shop .tee-stack.sticker-lb { border-radius:12px; transition:box-shadow .2s ease; }
+    #shop .tee-stack.sticker-lb:hover { box-shadow:0 0 0 2px rgba(245,230,163,.75); }
+    #shop .tee-cue { margin:2px 0 10px; }
+    #shop .tee-buy { margin:0; }
+    #shop .tee-buy .btn { display:inline-flex; min-width:min(100%,220px); padding:13px 26px; font-size:1.05rem; box-shadow:0 0 18px rgba(232,197,71,.28); }
+    .slb-stage { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; max-width:96vw; max-height:96vh; }
+    .slb-stage .slb-img { max-height:88vh; }
+    .slb-buy[hidden], .slb-btn[hidden], .slb-count[hidden] { display:none !important; }
+    .slb-buy { display:inline-flex; align-items:center; justify-content:center; min-width:min(90vw,240px); padding:13px 28px; font-size:1.08rem; text-decoration:none; box-shadow:0 0 22px rgba(232,197,71,.4); }
+    .slb .slb-stage:has(.slb-buy:not([hidden])) .slb-img { max-height:calc(88vh - 70px); }
 </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ZeeBeav","url":"https://zeebeav.com/","logo":"https://zeebeav.com/ZeeBeavHiResLogoWB.png","description":"Free Tesla and Cybertruck light shows, made in Marietta, GA.","sameAs":["https://www.youtube.com/@zeebeav","https://x.com/ZeeBeav","https://www.instagram.com/zeebeav/","https://www.patreon.com/ZeeBeav"]}</script>
 </head>
@@ -897,17 +908,18 @@
           </article>
           <article class="card">
             <h3>Blinky Shows tee — $40</h3>
-            <div class="zoom tee-stack"><img src="/blinky-tee-front-back.webp" width="807" height="1548" alt="Blinky Shows tee, front and back" /></div>
-            <p><a href="https://smokehbearsden.com/products/zeebeav-blinky-shows-tee?variant=48170385080558">Shop the tee</a></p>
+            <div class="zoom tee-stack sticker-lb" data-lb-group="tee" role="button" tabindex="0" aria-label="Enlarge: Blinky Shows tee, front and back"><img src="/blinky-tee-front-back.webp" width="807" height="1548" alt="Blinky Shows tee, front and back" /></div>
+            <p class="sticker-cue tee-cue">Tap photo to enlarge</p>
+            <p class="tee-buy"><a class="btn btn-gold" href="https://smokehbearsden.com/products/zeebeav-blinky-shows-tee?variant=48170385080558" target="_blank" rel="noopener">Shop the tee &rarr;</a></p>
           </article>
           <article class="card">
             <h3>Stickers & magnets</h3>
-            <div class="zoom sticker-lb" role="button" tabindex="0" aria-label="Enlarge: ZeeBeav sticker pack"><img src="https://zeebeav.com/ZeeBeav_stickers.jpg" alt="ZeeBeav sticker pack" /></div>
+            <div class="zoom sticker-lb" data-lb-group="stickers" role="button" tabindex="0" aria-label="Enlarge: ZeeBeav sticker pack"><img src="https://zeebeav.com/ZeeBeav_stickers.jpg" alt="ZeeBeav sticker pack" /></div>
             <div class="sticker-grid">
-              <div class="sticker-lb" role="button" tabindex="0" aria-label="Enlarge: holographic glitter ZeeBeav helmet stickers"><img src="/stickers-glitter.jpg" width="1125" height="1500" alt="Holographic glitter ZeeBeav helmet stickers" loading="lazy" /></div>
-              <div class="sticker-lb" role="button" tabindex="0" aria-label="Enlarge: Cybertruck frunk full of ZeeBeav stickers"><img src="/stickers-frunk.jpg" width="1500" height="1125" alt="Cybertruck frunk full of ZeeBeav stickers" loading="lazy" /></div>
-              <div class="sticker-lb" role="button" tabindex="0" aria-label="Enlarge: stacks of ZeeBeav helmet stickers under blue light"><img src="/stickers-blue.jpg" width="1125" height="1500" alt="Stacks of ZeeBeav helmet stickers under blue light" loading="lazy" /></div>
-              <div class="sticker-lb" role="button" tabindex="0" aria-label="Enlarge: spread of Cybertruck ZeeBeav.com stickers"><img src="/stickers-spread.jpg" width="1500" height="1125" alt="Spread of Cybertruck ZeeBeav.com stickers" loading="lazy" /></div>
+              <div class="sticker-lb" data-lb-group="stickers" role="button" tabindex="0" aria-label="Enlarge: holographic glitter ZeeBeav helmet stickers"><img src="/stickers-glitter.jpg" width="1125" height="1500" alt="Holographic glitter ZeeBeav helmet stickers" loading="lazy" /></div>
+              <div class="sticker-lb" data-lb-group="stickers" role="button" tabindex="0" aria-label="Enlarge: Cybertruck frunk full of ZeeBeav stickers"><img src="/stickers-frunk.jpg" width="1500" height="1125" alt="Cybertruck frunk full of ZeeBeav stickers" loading="lazy" /></div>
+              <div class="sticker-lb" data-lb-group="stickers" role="button" tabindex="0" aria-label="Enlarge: stacks of ZeeBeav helmet stickers under blue light"><img src="/stickers-blue.jpg" width="1125" height="1500" alt="Stacks of ZeeBeav helmet stickers under blue light" loading="lazy" /></div>
+              <div class="sticker-lb" data-lb-group="stickers" role="button" tabindex="0" aria-label="Enlarge: spread of Cybertruck ZeeBeav.com stickers"><img src="/stickers-spread.jpg" width="1500" height="1125" alt="Spread of Cybertruck ZeeBeav.com stickers" loading="lazy" /></div>
             </div>
             <p class="sticker-cue">Tap any photo to enlarge</p>
             <p class="sticker-more">More stickers arrive by the day! Come &amp; get'm!</p>
@@ -1085,26 +1097,38 @@
   <div class="slb" id="stickerLightbox" role="dialog" aria-modal="true" aria-label="Sticker photo" hidden>
     <button type="button" class="slb-btn slb-close" aria-label="Close">&times;</button>
     <button type="button" class="slb-btn slb-prev" aria-label="Previous photo">&#8249;</button>
-    <img class="slb-img" alt="" />
+    <div class="slb-stage">
+      <img class="slb-img" alt="" />
+      <a class="btn btn-gold slb-buy" href="https://smokehbearsden.com/products/zeebeav-blinky-shows-tee?variant=48170385080558" target="_blank" rel="noopener" hidden>Shop the tee &rarr;</a>
+    </div>
     <button type="button" class="slb-btn slb-next" aria-label="Next photo">&#8250;</button>
     <span class="slb-count" aria-live="polite"></span>
   </div>
   <script>
   (function(){
-    var items = Array.prototype.slice.call(document.querySelectorAll('#shop .sticker-lb'));
+    var all = Array.prototype.slice.call(document.querySelectorAll('#shop .sticker-lb'));
     var lb = document.getElementById('stickerLightbox');
-    if (!items.length || !lb) return;
-    var img = lb.querySelector('.slb-img'), count = lb.querySelector('.slb-count');
-    var idx = 0, lastFocus = null, lockY = 0;
+    if (!all.length || !lb) return;
+    var img = lb.querySelector('.slb-img'), count = lb.querySelector('.slb-count'), buy = lb.querySelector('.slb-buy');
+    var items = [], idx = 0, lastFocus = null, lockY = 0;
     function show(i){
       idx = (i + items.length) % items.length;
       var t = items[idx].querySelector('img');
       img.src = t.currentSrc || t.src;
       img.alt = t.alt || '';
+      var single = items.length < 2;
       count.textContent = (idx + 1) + ' / ' + items.length;
+      count.hidden = single;
+      lb.querySelector('.slb-prev').hidden = single;
+      lb.querySelector('.slb-next').hidden = single;
+      buy.hidden = items[idx].getAttribute('data-lb-group') !== 'tee';
+      lb.classList.toggle('slb-single', single);
       [1,-1].forEach(function(d){ var n = items[(idx + d + items.length) % items.length].querySelector('img'); var pre = new Image(); pre.src = n.currentSrc || n.src; });
     }
-    function open(i){
+    function open(el){
+      var g = el.getAttribute('data-lb-group') || 'stickers';
+      items = all.filter(function(x){ return (x.getAttribute('data-lb-group') || 'stickers') === g; });
+      var i = items.indexOf(el);
       lastFocus = document.activeElement;
       lockY = window.scrollY || window.pageYOffset;
       var sbw = window.innerWidth - document.documentElement.clientWidth;
@@ -1122,9 +1146,9 @@
       window.scrollTo(0, lockY);
       if (lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
     }
-    items.forEach(function(el, i){
-      el.addEventListener('click', function(){ open(i); });
-      el.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
+    all.forEach(function(el){
+      el.addEventListener('click', function(){ open(el); });
+      el.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(el); } });
     });
     lb.querySelector('.slb-close').addEventListener('click', close);
     lb.querySelector('.slb-prev').addEventListener('click', function(e){ e.stopPropagation(); show(idx - 1); });
@@ -1133,8 +1157,8 @@
     document.addEventListener('keydown', function(e){
       if (!lb.classList.contains('open')) return;
       if (e.key === 'Escape') { e.preventDefault(); close(); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+      else if (e.key === 'ArrowRight' && items.length > 1) { e.preventDefault(); show(idx + 1); }
+      else if (e.key === 'ArrowLeft' && items.length > 1) { e.preventDefault(); show(idx - 1); }
     });
   })();
   </script>
