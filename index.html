@@ -125,6 +125,12 @@
     .btn-gold { background: var(--accent); color: #111; }
     .btn-ghost { border-color: var(--line); background: rgba(0,0,0,.35); }
     .btn-blue { background: #1c3a4d; border-color: #2d5a73; }
+    /* HERO BUY THE BOOK PILL 2026-12-13 */
+    .btn-book { background: rgba(184,138,30,.18); border-color: #b88a1e; color: #f1d36a; }
+    .btn-book:hover, .btn-book:focus-visible { background: rgba(184,138,30,.32); border-color: #e8c547; color: #ffe58a; }
+    .hero .btns .btn { transition: transform .18s ease, filter .18s ease, box-shadow .18s ease; }
+    .hero .btns .btn:hover, .hero .btns .btn:focus-visible { transform: translateY(-2px); }
+    @media (prefers-reduced-motion: reduce) { .hero .btns .btn { transition: none; } .hero .btns .btn:hover { transform: none; } }
     section { padding: 20px 0; }
     .panel { background: rgba(26,32,40,.88); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
     h2 { font-size: 1.35rem; margin-bottom: 10px; }
@@ -645,6 +651,7 @@
         <div class="btns">
           <a class="btn btn-gold" href="https://www.patreon.com/ZeeBeav" target="_blank" rel="noopener" data-download="patreon">Download Free Shows</a>
           <a class="btn btn-blue" href="/shows.html">Watch the Shows</a>
+          <a class="btn btn-book" href="/TZM/?from=hero">Get the Book</a>
         </div>
         <!-- CHAMPION BADGE: update after the 2026 @TeslaLightShows Creator Games results (e.g. "3× Champion" or "2× Champion") -->
         <p class="hero-proof champ"><a href="/origin.html"><strong>🏆 2× Champion</strong> · @TeslaLightShows Creator Games<span class="champ-sub">S3XY winner 2024 (Model 3) · Cybertruck Division GOAT 2025</span></a></p>
