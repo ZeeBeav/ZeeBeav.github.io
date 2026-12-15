@@ -154,6 +154,7 @@
     }
     .tank-copy { position: relative; z-index: 1; padding: 36px 28px; max-width: 420px; }
     .tank-copy h2 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: .12em; margin-bottom: 8px; }
+    @media (max-width:420px){.tank-copy h2{letter-spacing:.02em}}
     .tank-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
     .tank-grid a { display: block; overflow: hidden; border-radius: 14px; border: 1px solid var(--line); }
     .tank-grid img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; }
