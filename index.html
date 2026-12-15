@@ -626,6 +626,57 @@
     .eruption-eddie:hover, .eruption-eddie:focus-visible { transform:translateY(-3px); box-shadow:0 8px 18px rgba(0,0,0,.5); }
     .eruption-eddie:focus-visible { outline:2px solid #F5E6A3; outline-offset:3px; }
     @media (prefers-reduced-motion: reduce) { .eruption-eddie { transition:none; } .eruption-eddie:hover, .eruption-eddie:focus-visible { transform:none; } }
+    /* HOME TIGHTEN 2026-12-15: phone-first hero CTA + tighter feature cards */
+    .hero .btns .btn-catalog { font-weight:700; border-color:#7AD1FF; color:#fff; }
+    .hero .btns .btn-catalog:hover, .hero .btns .btn-catalog:focus-visible { background:#25506b; }
+    .hero-grid { gap:12px; }
+    .hero-grid > .lek-feature { margin:8px 0 2px; }
+    .hero-grid > .xl-shows { margin:8px auto 2px; }
+    .hero-grid > .tzm-promo { margin-top:6px; margin-bottom:6px; }
+    .cf-promo, .lab-promo { margin-top:10px; }
+    .cf-promo .cf-copy, .lab-promo .lab-blurb { margin-bottom:10px; }
+    .lek-feature .lek-tag { margin-bottom:10px; padding:7px 12px; }
+    .holiday-links { padding:12px 14px; }
+    .holiday-links h2 { margin-bottom:8px; }
+    .hl-list { gap:6px; }
+    .hl-row { padding:6px 10px; }
+    .hl-dj { margin-top:8px; padding-top:8px; }
+    .eruption-eddie { margin:0 auto 2px; }
+    @media (max-width:900px) {
+      .cf-promo, .lab-promo { padding:12px; }
+      .cf-promo h2, .lab-promo h2 { font-size:1.2rem; margin-bottom:4px; }
+      .cf-embed { margin-top:10px; }
+      .lab-media { margin-bottom:10px; }
+      .lab-promo .lab-stamp { margin:0 8px 6px 0; }
+      .lab-promo .lab-info h2 { display:inline-block; vertical-align:middle; margin:0 0 6px; }
+      .lab-promo .lab-product { margin-bottom:6px; }
+      .tzm-promo { padding:14px 14px 16px; gap:10px; }
+      .tzm-cover { width:min(100%,190px); padding:2px 6px; }
+      .tzm-promo h2 { font-size:1.6rem; margin-bottom:4px; }
+      .tzm-promo .tzm-flag { margin-bottom:6px; }
+      .tzm-hook { font-size:1.02rem; margin-bottom:6px; }
+      .tzm-meta { margin-bottom:6px; }
+      .tzm-copy { margin-bottom:10px; }
+      .xl-wrap { padding-top:30px; }
+    }
+    @media (min-width:901px) {
+      .cf-promo, .lab-promo { padding:14px 18px; gap:18px; }
+      .cf-promo h2, .lab-promo h2 { font-size:1.55rem; }
+      .tzm-promo { padding:18px 26px; gap:22px; }
+    }
+    @media (max-width:560px) {
+      .hero { padding-top:26px; }
+      .hero-side .hero-stamp { margin:0; padding:4px 12px 4px 8px; font-size:.68rem; }
+      .hero h1 { font-size:1.75rem; line-height:1.18; margin:0 0 8px; }
+      .hero .lede { font-size:.95rem; line-height:1.4; margin-bottom:8px; }
+      .promise-pill { font-size:.74rem; padding:4px 10px; margin-bottom:0; }
+      .hero .btns { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+      .hero .btns .btn { padding:11px 8px; font-size:.95rem; }
+      .hero .btns .btn-gold { grid-column:1 / -1; padding:14px 12px; font-size:1.12rem; font-weight:800; }
+      .hero .btns .btn-catalog { grid-column:1 / -1; padding:12px; font-size:1.02rem; }
+      .hero-proof { margin:12px 0 2px; }
+      .hero .meta { margin:8px 0 0; line-height:1.4; }
+    }
 </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ZeeBeav","url":"https://zeebeav.com/","logo":"https://zeebeav.com/ZeeBeavHiResLogoWB.png","description":"Free Tesla and Cybertruck light shows, made in Marietta, GA.","sameAs":["https://www.youtube.com/@zeebeav","https://x.com/ZeeBeav","https://www.instagram.com/zeebeav/","https://www.patreon.com/ZeeBeav"]}</script>
 </head>
@@ -676,6 +727,7 @@
         <p><span class="promise-pill">Every show is free · No paywall · No account required</span></p>
         <div class="btns">
           <a class="btn btn-gold" href="https://www.patreon.com/ZeeBeav" target="_blank" rel="noopener" data-download="patreon">Download Free Shows</a>
+          <a class="btn btn-blue btn-catalog" href="/shows.html#catalog">Browse all 94 shows <span aria-hidden="true">&rarr;</span></a>
           <a class="btn btn-blue" href="/shows.html">Watch the Shows</a>
           <a class="btn btn-book" href="/TZM/?from=hero">Get the Book</a>
         </div>
@@ -782,7 +834,7 @@
               <p class="cf-flag">★ Latest release</p>
               <h2 id="gimmeDatHead">Morten ~ Gimme Dat!</h2>
               <p class="cf-when">Just dropped · Free download</p>
-              <p class="cf-copy">Our latest release is out, and the show download is free. Plug it in and light it up.</p>
+              <p class="cf-copy">Plug it in and light it up.</p>
               <div class="cf-btns">
                 <a class="btn btn-gold" href="https://youtu.be/9rUvB_MRsk8" target="_blank" rel="noopener">Watch on YouTube</a>
                 <a class="btn btn-ghost" href="https://www.patreon.com/ZeeBeav/posts/gimme-dat-176649615" target="_blank" rel="noopener">Free download on Patreon</a>
@@ -1141,20 +1193,27 @@
     }
   </script>
   <script>
-  /* GA4 outbound click tracking */
+  /* GA4 outbound click tracking + card_name + scroll depth (2026-12-15) */
   (function(){
+    var CARDS=[['.eruption-eddie','eruption_eddie'],['#let-em-know','let_em_know'],['.hl-bonus','jingle_bell_remix'],['.hl-guest','tesla_tim_songs'],['#holiday-shows','holiday_light_shows'],['#zeebeav-method','zeebeav_method_book'],['#gimme-dat','gimme_dat'],['#lab-tested','tlgen_blackbox'],['#cyberfest','cyberfest'],['.hero-main','hero'],['#howto','how_to'],['#tank','latest_sequences'],['#watch','top10_youtube'],['#download','free_light_shows'],['#learn','learn'],['#shop','shop'],['#lab','tank_lab'],['#inside-lab','inside_lab'],['#follow','follow'],['header','header_nav'],['footer','footer']];
+    function cardName(a){for(var i=0;i<CARDS.length;i++){if(a.closest(CARDS[i][0]))return CARDS[i][1];}return null;}
     document.addEventListener('click',function(e){
       var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
       if(!a||typeof gtag!=='function')return;
       var h=a.href||'',u;try{u=new URL(h,location.href);}catch(x){return;}
-      var host=u.hostname.replace(/^www\./,''),ev=null;
+      var host=u.hostname.replace(/^www\./,''),ev=null,card=cardName(a);
       if(a.hasAttribute('data-download')){ev='download_click';host=a.getAttribute('data-download')||host;}
       else if(/(^|\.)patreon\.com$/.test(host))ev='patreon_click';
       else if(/(^|\.)(youtube\.com|youtu\.be)$/.test(host))ev='youtube_click';
       else if(/toybox|teslalightshare|xlights/.test(host)||a.hasAttribute('download')||/\.(zip|fseq|xsq)$/i.test(u.pathname))ev='download_click';
-      if(!ev)return;
-      gtag('event',ev,{link_url:h,link_text:(a.textContent||a.getAttribute('aria-label')||'').trim().slice(0,100),destination:host,transport_type:'beacon'});
+      var p={link_url:h,link_text:(a.textContent||a.getAttribute('aria-label')||'').trim().slice(0,100),destination:host,transport_type:'beacon'};
+      if(card)p.card_name=card;
+      if(ev){gtag('event',ev,p);}
+      else if(card){gtag('event','card_click',p);}
     },true);
+    var fired={},ticking=false;
+    function depth(){ticking=false;if(typeof gtag!=='function')return;var h=document.documentElement.scrollHeight;if(!h)return;var pct=(window.scrollY+window.innerHeight)/h*100;[25,50,75].forEach(function(t){if(pct>=t&&!fired[t]){fired[t]=1;gtag('event','scroll_depth',{percent_scrolled:t,page_path:location.pathname});}});}
+    window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(depth);}},{passive:true});
   })();
   </script>
   <!-- STICKER LIGHTBOX 2026-12-13 -->
