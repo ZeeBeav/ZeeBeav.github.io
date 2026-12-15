@@ -241,6 +241,33 @@
     header nav > .header-ref, header nav > .ref-group.header-ref { justify-self:center; margin-left:0; margin-right:0; }
     header nav > .nav-toggle { justify-self:end; }
     header nav > .nav-links { position:absolute; }
+
+    /* catalog search + year chips (preview 2026-12-15) */
+    .cat-tools[hidden] { display:none; }
+    .cat-tools { margin:14px 0 0; display:flex; flex-wrap:wrap; align-items:center; gap:10px 12px; }
+    .cat-search { position:relative; flex:1 1 260px; min-width:0; max-width:420px; }
+    .cat-search input { width:100%; font:inherit; font-size:1rem; color:var(--ink); background:rgba(0,0,0,.35); border:1px solid var(--line); border-radius:999px; padding:9px 40px 9px 38px; }
+    .cat-search input::placeholder { color:var(--muted); opacity:1; }
+    .cat-search input:focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-color:var(--accent); }
+    .cat-search input::-webkit-search-cancel-button { -webkit-appearance:none; appearance:none; }
+    .cat-ico { position:absolute; left:14px; top:50%; width:14px; height:14px; margin-top:-8px; border:2px solid var(--muted); border-radius:50%; pointer-events:none; }
+    .cat-ico::after { content:""; position:absolute; left:10px; top:9px; width:7px; height:2px; background:var(--muted); transform:rotate(45deg); transform-origin:left center; }
+    .cat-clear { position:absolute; right:6px; top:50%; transform:translateY(-50%); width:30px; height:30px; border-radius:50%; border:0; background:transparent; color:var(--muted); font:inherit; font-size:1.2rem; line-height:1; cursor:pointer; }
+    .cat-clear[hidden] { display:none; }
+    .cat-clear:hover { color:var(--ink); }
+    .cat-clear:focus-visible, .cat-chip:focus-visible, .cat-reset:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    .cat-chips { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .cat-chips-label { color:var(--muted); font-size:.85rem; margin-right:2px; }
+    .cat-chip { font:inherit; font-size:.88rem; font-weight:650; color:var(--ink); background:rgba(0,0,0,.35); border:1px solid var(--line); border-radius:999px; padding:6px 14px; cursor:pointer; line-height:1.3; }
+    .cat-chip:hover { border-color:var(--accent); }
+    .cat-chip[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#111; }
+    .cat-chip .cat-n { font-weight:500; opacity:.75; margin-left:4px; font-size:.8rem; }
+    .cat-count { flex:1 1 100%; color:var(--muted); font-size:.88rem; margin:0; }
+    .cat-empty { margin:18px 0 4px; padding:22px 16px; text-align:center; border:1px dashed var(--line); border-radius:16px; color:var(--muted); }
+    .cat-empty[hidden] { display:none; }
+    .cat-reset { font:inherit; font-weight:650; color:#111; background:var(--accent); border:0; border-radius:999px; padding:7px 16px; margin-left:8px; cursor:pointer; }
+    #catalog .show-list > li[hidden] { display:none; }
+    @media (max-width:560px) { .cat-search { flex-basis:100%; max-width:none; } }
   </style>
 </head>
 <body>
@@ -397,7 +424,17 @@
       <div class="wrap panel">
         <h2 class="catalog-head">Full catalog · all 94 shows</h2>
         <p class="meta">Fan-made sequences. Not affiliated with Tesla, Inc. or the artists.</p>
-        <ol class="show-list">
+        <div class="cat-tools" id="cat-tools" hidden>
+          <div class="cat-search">
+            <span class="cat-ico" aria-hidden="true"></span>
+            <input id="cat-q" type="search" aria-label="Search shows by title or artist" placeholder="Search title or artist" autocomplete="off" enterkeyhint="search" aria-controls="cat-list" />
+            <button type="button" class="cat-clear" id="cat-clear" aria-label="Clear search" hidden>&times;</button>
+          </div>
+          <div class="cat-chips" id="cat-chips" role="group" aria-label="Filter by year"><span class="cat-chips-label" aria-hidden="true">Year</span></div>
+          <p class="cat-count" id="cat-count" role="status" aria-live="polite"></p>
+        </div>
+        <p class="cat-empty" id="cat-empty" hidden>No shows match. <button type="button" class="cat-reset" id="cat-reset">Show all</button></p>
+        <ol class="show-list" id="cat-list">
           <li>
             <article class="card show-card">
               <span class="num">01</span>
@@ -1616,6 +1653,69 @@
       gtag('event',ev,{link_url:h,link_text:(a.textContent||a.getAttribute('aria-label')||'').trim().slice(0,100),destination:host,transport_type:'beacon'});
     },true);
   })();
+  </script>
+  <script>
+    /* Catalog search + year filter. Without JS the toolbar stays hidden and the full list shows as before. */
+    (function () {
+      var tools = document.getElementById("cat-tools");
+      var list = document.getElementById("cat-list");
+      if (!tools || !list) return;
+      var q = document.getElementById("cat-q");
+      var clearBtn = document.getElementById("cat-clear");
+      var chips = document.getElementById("cat-chips");
+      var count = document.getElementById("cat-count");
+      var empty = document.getElementById("cat-empty");
+      var reset = document.getElementById("cat-reset");
+      function norm(t) {
+        t = String(t).toLowerCase();
+        if (t.normalize) t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        return t.replace(/[\u2018\u2019\u0060]/g, "'").replace(/\s+/g, " ").trim();
+      }
+      var items = Array.prototype.map.call(list.children, function (li) {
+        var h = li.querySelector("h2");
+        var m = li.querySelector("p.meta");
+        var ym = m ? (m.textContent.match(/\b(20\d\d)\b/) || [])[1] : "";
+        return { li: li, text: norm(h ? h.textContent : ""), year: ym || "" };
+      });
+      var total = items.length;
+      var years = {};
+      items.forEach(function (it) { if (it.year) years[it.year] = (years[it.year] || 0) + 1; });
+      var yearList = Object.keys(years).sort().reverse();
+      var year = "";
+      function chip(val, label, n) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "cat-chip"; b.setAttribute("data-year", val);
+        b.setAttribute("aria-pressed", val === "" ? "true" : "false");
+        b.appendChild(document.createTextNode(label));
+        var c = document.createElement("span"); c.className = "cat-n"; c.textContent = n; c.setAttribute("aria-hidden", "true");
+        b.appendChild(c);
+        b.setAttribute("aria-label", (val === "" ? "All years" : "Year " + val) + ", " + n + " shows");
+        b.addEventListener("click", function () { year = val; apply(); });
+        chips.appendChild(b);
+      }
+      chip("", "All", total);
+      yearList.forEach(function (y) { chip(y, y, years[y]); });
+      function apply() {
+        var terms = norm(q.value).split(" ").filter(Boolean);
+        var shown = 0;
+        items.forEach(function (it) {
+          var ok = (!year || it.year === year) && terms.every(function (t) { return it.text.indexOf(t) !== -1; });
+          if (ok) { it.li.removeAttribute("hidden"); shown++; } else { it.li.setAttribute("hidden", ""); }
+        });
+        Array.prototype.forEach.call(chips.querySelectorAll(".cat-chip"), function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-year") === year ? "true" : "false");
+        });
+        count.textContent = "Showing " + shown + " of " + total;
+        empty.hidden = shown !== 0;
+        clearBtn.hidden = q.value === "";
+      }
+      q.addEventListener("input", apply);
+      q.addEventListener("keydown", function (e) { if (e.key === "Escape" && q.value) { q.value = ""; apply(); } });
+      clearBtn.addEventListener("click", function () { q.value = ""; apply(); q.focus(); });
+      reset.addEventListener("click", function () { q.value = ""; year = ""; apply(); q.focus(); });
+      apply();
+      tools.hidden = false;
+    })();
   </script>
 </body>
 </html>
