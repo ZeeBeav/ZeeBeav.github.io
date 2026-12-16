@@ -270,6 +270,41 @@
     .cat-reset { font:inherit; font-weight:650; color:#111; background:var(--accent); border:0; border-radius:999px; padding:7px 16px; margin-left:8px; cursor:pointer; }
     #catalog .show-list > li[hidden] { display:none; }
     @media (max-width:560px) { .cat-search { flex-basis:100%; max-width:none; } }
+
+    /* SHOW FINDER (preview) */
+    @font-face {
+      font-family: "ZeeBeav Tag";
+      src: url("fonts/ZeeBeavTagBoldStreet-Regular.woff2?v=ff19d5cc") format("woff2");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    .finder[hidden] { display:none; }
+    .finder { margin:16px 0 4px; padding:16px 18px 14px; border:1px solid rgba(232,197,71,.45); border-radius:16px; background:linear-gradient(160deg, rgba(232,197,71,.08), rgba(0,0,0,.28) 60%); scroll-margin-top:84px; }
+    .finder-head { font-family:"ZeeBeav Tag",system-ui,sans-serif; font-weight:400; font-size:1.7rem; line-height:1.15; color:#F5E6A3; margin:0 0 12px; }
+    .finder-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 10px; }
+    .finder-label { flex:0 0 64px; color:var(--muted); font-size:.85rem; }
+    .finder-cars, .finder-sorts { display:flex; flex-wrap:wrap; gap:8px; min-width:0; }
+    .f-chip { font:inherit; font-size:.9rem; font-weight:650; color:var(--ink); background:rgba(0,0,0,.35); border:1px solid var(--line); border-radius:999px; padding:7px 15px; cursor:pointer; line-height:1.3; }
+    .f-chip:hover { border-color:var(--accent); }
+    .f-chip[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#111; }
+    .f-chip:focus-visible { outline:2px solid var(--accent-2); outline-offset:2px; }
+    .f-chip .cat-n { font-weight:500; opacity:.75; margin-left:4px; font-size:.8rem; }
+    .finder-foot { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 14px; margin-top:4px; }
+    .finder-status { color:var(--ink); font-size:.92rem; margin:0; }
+    .finder-clear { font:inherit; font-size:.88rem; font-weight:650; color:var(--accent-2); background:transparent; border:1px solid var(--line); border-radius:999px; padding:5px 13px; cursor:pointer; }
+    .finder-clear:hover { border-color:var(--accent-2); }
+    .finder-clear[hidden] { display:none; }
+    .veh-tags { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 2px; }
+    .veh-tag { font-size:.74rem; font-weight:650; letter-spacing:.02em; color:var(--accent-2); border:1px solid rgba(122,209,255,.45); border-radius:999px; padding:1px 9px; line-height:1.5; }
+    @media (max-width:560px) { .finder { padding:14px 12px 12px; } .finder-label { flex-basis:100%; } .finder-head { font-size:1.5rem; } }
+
+    /* LIVE PREVIEWS (preview) */
+    .lp-frame { position:absolute; inset:0; width:100%; height:100%; border:0; opacity:0; transition:opacity .35s ease; pointer-events:none; background:#000; }
+    .lp-frame.lp-on { opacity:1; }
+    .lp-badge { position:absolute; right:8px; bottom:8px; z-index:2; font-size:.7rem; font-weight:700; letter-spacing:.04em; color:#fff; background:rgba(0,0,0,.7); border-radius:999px; padding:2px 8px; pointer-events:none; opacity:0; transition:opacity .35s ease; }
+    .lp-previewing.lp-on .lp-badge { opacity:1; }
+    @media (prefers-reduced-motion: reduce) { .lp-frame { transition:none; } }
   </style>
 </head>
 <body>
@@ -426,6 +461,12 @@
       <div class="wrap panel">
         <h2 class="catalog-head">Full catalog · all 96 shows</h2>
         <p class="meta">Fan-made sequences. Not affiliated with Tesla, Inc. or the artists.</p>
+        <div class="finder" id="finder" hidden>
+          <h3 class="finder-head">Show Finder</h3>
+          <div class="finder-row"><span class="finder-label" id="finder-car-label">Your car</span><div class="finder-cars" id="finder-cars" role="group" aria-labelledby="finder-car-label"></div></div>
+          <div class="finder-row"><span class="finder-label" id="finder-sort-label">Sort</span><div class="finder-sorts" id="finder-sorts" role="group" aria-labelledby="finder-sort-label"></div></div>
+          <div class="finder-foot"><p class="finder-status" id="finder-status" role="status" aria-live="polite"></p><button type="button" class="finder-clear" id="finder-clear" hidden>Clear finder</button></div>
+        </div>
         <div class="cat-tools" id="cat-tools" hidden>
           <div class="cat-search">
             <span class="cat-ico" aria-hidden="true"></span>
@@ -437,7 +478,7 @@
         </div>
         <p class="cat-empty" id="cat-empty" hidden>No shows match. <button type="button" class="cat-reset" id="cat-reset">Show all</button></p>
         <ol class="show-list" id="cat-list">
-          <li>
+          <li data-veh="">
             <article class="card show-card">
               <span class="num">01</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="TrCCUbexRCc" aria-label="Play Eruption ~ Eddie Van Halen">
@@ -449,7 +490,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/eruption-eddie-178283787" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="ct">
             <article class="card show-card">
               <span class="num">02</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="pSlLHc5RzZc" aria-label="Play Jingle Bell Remix">
@@ -461,7 +502,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/jingle-bell-178166674" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy juniper ct">
             <article class="card show-card">
               <span class="num">03</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="KmnAAgunYO4" aria-label="Play TI &amp; Ludacris ~ Let Em Know">
@@ -473,7 +514,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/ti-ludacris-let-178138017" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">04</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="9rUvB_MRsk8" aria-label="Play Morten ~ Gimme Dat!">
@@ -485,7 +526,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/gimme-dat-176649615" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="ct">
             <article class="card show-card">
               <span class="num">05</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="YG6Qr613yiE" aria-label="Play Turn On The Lights Again ~ 20 CT show (CyberFest Edition)">
@@ -497,7 +538,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/turn-on-lights-176634245" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">06</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="mc1dNL5BT-w" aria-label="Play PWR ~ David Guetta, Marten Hørger, Men Machine &amp; Snap!">
@@ -509,7 +550,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/pwr-ct-s3xy-171162687" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="ct">
             <article class="card show-card">
               <span class="num">07</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="8IxYLkKuIE0" aria-label="Play Rhyme Dust ~ Dom Dolla">
@@ -521,7 +562,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/rhyme-dust-dom-168151230" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">08</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="c4iSfxPDnHQ" aria-label="Play Birthday by The Beatles">
@@ -533,7 +574,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/birthday-by-167878576" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="ct">
             <article class="card show-card">
               <span class="num">09</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="7jPV4Rn6ruw" aria-label="Play Linkin Park ~ NUMB (Cyberpunk) Tesla Light Show ~ CT Edition">
@@ -545,7 +586,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/linkin-park-numb-166194926" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="">
             <article class="card show-card">
               <span class="num">10</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="YP-vRB1rFJA" aria-label="Play Calling ALL Hokies!">
@@ -557,7 +598,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/calling-all-165484226" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="ct">
             <article class="card show-card">
               <span class="num">11</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="33rY2a-ycmk" aria-label="Play KITT Scanner OG ~ 2:22">
@@ -569,7 +610,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/kitt-scanner-og-165222455" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="ct">
             <article class="card show-card">
               <span class="num">12</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="yckmJwzjAJE" aria-label="Play Stranger Things Light Show ~ Cybertruck Edition">
@@ -581,7 +622,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/stranger-things-165126627" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="">
             <article class="card show-card">
               <span class="num">13</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="kX_FzJ7L5Wk" aria-label="Play RUFUS DU SOL ~ InnerBloom2">
@@ -593,7 +634,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/rufus-du-sol-164222056" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">14</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="A8kKia0mw7Y" aria-label="Play Welcome to the Land of the Free">
@@ -605,7 +646,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/welcome-to-land-163012347" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="ct">
             <article class="card show-card">
               <span class="num">15</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="XkYGzejlrmM" aria-label="Play Cyndi Lauper ~ Girls Just Wanna Have FUN!  Tesla CT w ORLB Light Show">
@@ -617,7 +658,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/cyndi-lauper-fun-160856639" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="ct">
             <article class="card show-card">
               <span class="num">16</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="lqiKMdDwFAY" aria-label="Play BassJackers &amp; MAKJ ~ DERP Tesla CT w ORLB Light Show">
@@ -629,7 +670,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/bassjackers-makj-160856309" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="ct">
             <article class="card show-card">
               <span class="num">17</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="pjE--xcWuvc" aria-label="Play Tesla Cybertruck&#x27;s &#x27;Dancing in the Moonlight&#x27; Lightshow">
@@ -641,7 +682,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/tesla-dancing-in-156397816" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">18</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="9V7KMOoFonM" aria-label="Play Fred Again x Swedish House Mafia ~ Turn On the Lights Again.... CTs &amp; S3XY Tesla 5x5 Cars Light Show">
@@ -653,7 +694,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/fred-again-x-on-156384434" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy">
             <article class="card show-card">
               <span class="num">19</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="9ZFIzOmiAVA" aria-label="Play Juicce ~ Connected Multi S3XY Tesla Light Show">
@@ -665,7 +706,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/juicce-connected-146680593" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy">
             <article class="card show-card">
               <span class="num">20</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="idpMOAh4k6c" aria-label="Play Kelly Clarkson ~ Sleigh Ride S3XY">
@@ -677,7 +718,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/kelly-clarkson-146529721" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy">
             <article class="card show-card">
               <span class="num">21</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="kZeOMvFo868" aria-label="Play Up &amp; Down ~ S3XY 5 Car">
@@ -689,7 +730,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/up-down-s3xy-5-146371097" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy">
             <article class="card show-card">
               <span class="num">22</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="jFNvc4rHrjU" aria-label="Play Fred Again x Swedish House Mafia ~ Turn On the Lights Again.... S3XY Tesla 5 Car Light Show">
@@ -701,7 +742,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/fred-again-x-on-146190412" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy">
             <article class="card show-card">
               <span class="num">23</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="8cOYAhuCW-8" aria-label="Play Fred Again x Swedish House Mafia ~ Turn On The Lights Again S3XY 1 Car Tesla Light Show">
@@ -713,7 +754,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/fred-again-x-on-145946646" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy">
             <article class="card show-card">
               <span class="num">24</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="p066RyZlpCA" aria-label="Play Laufey&#x27;s ~ Santa Baby S3XY Tesla Light Show">
@@ -725,7 +766,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/laufeys-santa-145732992" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="">
             <article class="card show-card">
               <span class="num">25</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="nANslHUkCj0" aria-label="Play Metallica ~ Master of Puppets Multi Car Tesla Light Show">
@@ -737,7 +778,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/metallica-master-144728743" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="ct">
             <article class="card show-card">
               <span class="num">26</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="f6cXnCztKuc" aria-label="Play Thriller Remix by Steve Aoki Tesla Light Show ~ Cyber Truck Version">
@@ -749,7 +790,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/thriller-remix-142458211" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy">
             <article class="card show-card">
               <span class="num">27</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="sOsr0uW1yII" aria-label="Play Stranger Things Tesla Light Show S3XY Compatible">
@@ -761,7 +802,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/stranger-things-142375473" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="ct">
             <article class="card show-card">
               <span class="num">28</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="zVaIaxM2so4" aria-label="Play Lady Gaga - The Dead Dance">
@@ -773,7 +814,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/lady-gaga-dead-142292010" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy">
             <article class="card show-card">
               <span class="num">29</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="5RMG4Pdt5UY" aria-label="Play Ludacris Rollout (My Business) Remix (Wiley Kat (Pay as you go))">
@@ -785,7 +826,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/ludacris-rollout-140791450" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy">
             <article class="card show-card">
               <span class="num">30</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="4wyBdKXrvUs" aria-label="Play 2025 Sandstorm Remix ~ S3XY Version">
@@ -797,7 +838,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/2025-sandstorm-139904787" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy">
             <article class="card show-card">
               <span class="num">31</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="4r3xJ1KScBA" aria-label="Play Dame Un Grr ~ All Shows">
@@ -809,7 +850,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/dame-un-grr-all-138769070" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="juniper ct">
             <article class="card show-card">
               <span class="num">32</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="tUCSM2eYUQ0" aria-label="Play DJ Bountyhunter - Woops (Dimitri Vegas &amp; Junkie Kid Remix) Tesla Light Show ALL Versions">
@@ -821,7 +862,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/dj-bountyhunter-138245575" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="">
             <article class="card show-card">
               <span class="num">33</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="B82-m7JD4sc" aria-label="Play 2025 Labor Day Playlist Teaser ~ ALL ver.">
@@ -833,7 +874,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/2025-labor-day-137728055" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="">
             <article class="card show-card">
               <span class="num">34</span>
               <a class="zoom" href="https://www.patreon.com/ZeeBeav/posts/dj-fotizo-bday-137672960" target="_blank" rel="noopener">
@@ -844,7 +885,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/dj-fotizo-bday-137672960" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="">
             <article class="card show-card">
               <span class="num">35</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="MkMIOKmmu-A" aria-label="Play &quot;Shroomie&quot; ~ Bionic &amp; The Wires a mushroom playing keyboard">
@@ -856,7 +897,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/shroomie-bionic-137663383" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="">
             <article class="card show-card">
               <span class="num">36</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="4vxG8JJDX_I" aria-label="Play Bassjackers &amp; MAKJ - DERP Tesla Light Show">
@@ -868,7 +909,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/bassjackers-makj-137134751" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct juniper">
             <article class="card show-card">
               <span class="num">37</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="8ePAGm0c0jc" aria-label="Play Blasterjaxx &amp; Timmy Trumpet - Narco Tesla Light Show S3XY+CT &amp; Juniper Compatible">
@@ -880,7 +921,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/blasterjaxx-show-136658817" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct juniper">
             <article class="card show-card">
               <span class="num">38</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="keyJ0PV16fo" aria-label="Play StephaniB&#x27;s #shorts Remix Insomnia Tesla Light Show S3XY+CT &amp; Juniper Compatible">
@@ -892,7 +933,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/stephanibs-remix-136424711" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="">
             <article class="card show-card">
               <span class="num">39</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="NnlLnoVajM4" aria-label="Play Armin van Buuren X Mike Candys, Jack Holiday - Learn To Dance Again Insomnia (HALFSTEP Intro Edit)">
@@ -904,7 +945,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/armin-van-buuren-136093129" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct juniper">
             <article class="card show-card">
               <span class="num">40</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="1c7-nIbYzZQ" aria-label="Play Ummet Ozcan Remix ~ Blood is Pumping Tesla Light Show S3XY+CT &amp; Juniper Compatible">
@@ -916,7 +957,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/ummet-ozcan-is-135970634" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct juniper">
             <article class="card show-card">
               <span class="num">41</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="gp6XykgmD6E" aria-label="Play Tiësto~The Business (Vintage Culture &amp; Dubdogz Remix) Tesla Light Show S3XY+CT &amp; Juniper Compatible">
@@ -928,7 +969,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/tiesto-business-135594655" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct juniper">
             <article class="card show-card">
               <span class="num">42</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="36_Dp_5v7Lo" aria-label="Play Dimitri Vegas &amp; Like Mike &amp; W&amp;W &amp; Marnik – Yeah Tesla Light Show S3XY+CT &amp; Juniper Compatible">
@@ -940,7 +981,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/dimitri-vegas-w-135516372" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">43</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="DnolksTa2c0" aria-label="Play Swedish House Mafia ~ One (Your Name) Tesla Light Show S3XY+CT Compatible">
@@ -952,7 +993,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/swedish-house-ct-134815600" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">44</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="IJgIXAYsZu8" aria-label="Play Naughty by Nature ~ Feel Me Flow Tesla Light Show S3XY+CT Compatible">
@@ -964,7 +1005,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/naughty-by-feel-133774620" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">45</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="bhcySwEJMvs" aria-label="Play Metallica ~ Damage Inc INTRO Tesla Light Show S3XY +CT Compatible">
@@ -976,7 +1017,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/metallica-damage-132909847" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">46</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="JdhC7C-OCoU" aria-label="Play Hardwell &amp; Blasterjaxx - Beat Of The Drum Tesla Light Show S3XY+CT Compatible">
@@ -988,7 +1029,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/hardwell-beat-of-132374166" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">47</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="YjI1ivtzbAY" aria-label="Play Avicii &amp; Sebastien Drums-My Feelings For You (Don Diablo Remix) Tesla Light Show S3XY+CT Compatible">
@@ -1000,7 +1041,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/avicii-sebastien-131948357" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">48</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="0Kqpr9ycyuY" aria-label="Play R3HAB &amp; Pitbull ~ Don’t Stop How We Party (Nonni Mashup) Tesla Light Show S3XY+CT Compatible">
@@ -1012,7 +1053,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/https-youtu-be-131033142" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">49</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="gzdRBmwj-dw" aria-label="Play P.U.S.H. ~ Stupid, Naive, Conformist Tesla Light Show S3XY+CT Compatible">
@@ -1024,7 +1065,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/p-u-s-h-stupid-130934123" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">50</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="pvCCGbG_UOw" aria-label="Play The Crystal Method ~ Busy Child">
@@ -1036,7 +1077,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/crystal-method-130902351" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">51</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="x9R7HxrdLHU" aria-label="Play The Stickmen Project ~ Federico Franchi &#x27;Cream&#x27;   VOLAC &#x27;Energy&#x27; Tesla Light Show S3XY+CT Compatible">
@@ -1048,7 +1089,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/stickmen-project-130320677" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">52</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="XTRa6GTNZv4" aria-label="Play Avicii ~ The Days Tesla Light Show S3XY+CT Compatible">
@@ -1060,7 +1101,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/avicii-days-show-129961544" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">53</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="FjX7E-CobSk" aria-label="Play Avicii Tribute Megamashup Tesla Light Show S3XY+CT Compatible">
@@ -1072,7 +1113,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/avicii-tribute-129959665" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">54</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="_T2WAjiwX80" aria-label="Play Dua Lipa   Levitating Featuring DaBaby Official Tesla S3XY+CT Light Show">
@@ -1084,7 +1125,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/dua-lipa-dababy-129956437" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">55</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="w_-aHwAn8NM" aria-label="Play Porter Robinson&#x27;s ~ Language Tesla Light Show S3XY+CT Compatible">
@@ -1096,7 +1137,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/porter-robinsons-129947603" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="">
             <article class="card show-card">
               <span class="num">56</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="aC7CJA_hkZs" aria-label="Play King Harvest ~ Dancing In The Moonlight">
@@ -1108,7 +1149,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/king-harvest-in-129944830" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="">
             <article class="card show-card">
               <span class="num">57</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="5Sctjr6EQhM" aria-label="Play The Champs ~ Tequila">
@@ -1120,7 +1161,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/champs-tequila-129883919" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="">
             <article class="card show-card">
               <span class="num">58</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="MDvEeYvH_wA" aria-label="Play Armin van Buuren &amp; Seth Hills feat. Alessia Labate ~ Gimme The Love ~ OUT NOW!">
@@ -1132,7 +1173,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/armin-van-buuren-129879626" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy">
             <article class="card show-card">
               <span class="num">59</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="GFrWNX0zgRA" aria-label="Play Nicki Minaj ~ Starships Tesla Light Show S3XY Compatible">
@@ -1144,7 +1185,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/nicki-minaj-show-129700008" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy">
             <article class="card show-card">
               <span class="num">60</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="f5nb3myLoHU" aria-label="Play Yamboo ~  &quot;Kalinka&quot;** Калинка** Tesla Light Show S3XY Compatible">
@@ -1156,7 +1197,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/yamboo-kalinka-129076385" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy">
             <article class="card show-card">
               <span class="num">61</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="WZk_jQg-OwI" aria-label="Play Timmy Trumpet &amp; Savage ~ Freaks Tesla light show S3XY Compatible">
@@ -1168,7 +1209,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/timmy-trumpet-128627472" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">62</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="zymmy7fN9i0" aria-label="Play Star Wars Duel of the Fates Tesla light show project">
@@ -1180,7 +1221,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/star-wars-duel-128101016" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">63</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="0cyBG5SNP30" aria-label="Play Outkast&#x27;s ~ Hey Ya Tesla light show S3XY+CT compatable">
@@ -1192,7 +1233,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/outkasts-hey-ya-128040624" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">64</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="glQ8tiufCdQ" aria-label="Play Jimi Hendrix ~ Voodoo Child Tesla light show S3XY+CT compatible">
@@ -1204,7 +1245,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/jimi-hendrix-ct-128040557" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy">
             <article class="card show-card">
               <span class="num">65</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="f8EOu5pc-Mo" aria-label="Play A State of Trance 2025 (Mixed by Armin van Buuren) [OUT NOW] ~ S3XY Compatible Tesla light show">
@@ -1216,7 +1257,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/state-of-trance-126028618" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">66</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="a3XyunAgJdE" aria-label="Play Prince ~ Let&#x27;s go Crazy Tesla light show">
@@ -1228,7 +1269,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/prince-lets-go-125809806" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">67</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="uqhpWya_jIs" aria-label="Play Iggy Pop ~ Lust for Life Tesla light show (S3XY+CT)">
@@ -1240,7 +1281,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/iggy-pop-lust-ct-124999100" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct m3">
             <article class="card show-card">
               <span class="num">68</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="HpK76ym6zj4" aria-label="Play Zac Brown Band ~ The Devil Went Down to Ga Tesla Light Show">
@@ -1252,7 +1293,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/zac-brown-band-119322635" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy">
             <article class="card show-card">
               <span class="num">69</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="DYi2glLxmXM" aria-label="Play (4 min) Mickey&#x27;s &quot;Boo To You&quot; Halloween Parade S3XY Compatible light show">
@@ -1264,7 +1305,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/4-min-mickeys-to-114906464" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">70</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="DYi2glLxmXM" aria-label="Play (1:40 version) Mickey&#x27;s &quot;Boo To You&quot; Halloween Parade S3XY+CT compatible light show">
@@ -1276,7 +1317,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/1-40-version-boo-114906271" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">71</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="uz2H_CZI-rU" aria-label="Play Rihanna&#x27;s  Disturbia Tesla S3XY+CT compatible light show">
@@ -1288,7 +1329,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/rihannas-tesla-114689097" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">72</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="RNrYCaHakfg" aria-label="Play Porter Robinson&#x27;s ~ language Tesla S3XY+CT light show    finale">
@@ -1300,7 +1341,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/porter-robinsons-114271890" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">73</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="uvLmDnHpjM4" aria-label="Play Porter Robinson&#x27;s ~ language Tesla S3XY+CT light show...intro">
@@ -1312,7 +1353,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/porter-robinsons-114271555" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="m3">
             <article class="card show-card">
               <span class="num">74</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="PKYAIP1ru-k" aria-label="Play Avicii Tribute Megamashup ~ Encore Tesla M3 light show">
@@ -1324,7 +1365,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/avicii-tribute-113925068" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="m3">
             <article class="card show-card">
               <span class="num">75</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="OSvMG4xxTT4" aria-label="Play Avicii Tribute Megamashup ~ Part II Tesla M3 light show">
@@ -1336,7 +1377,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/avicii-tribute-113924909" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="m3">
             <article class="card show-card">
               <span class="num">76</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="s00xcVUqblE" aria-label="Play Avicii Tribute Megamashup ~ Part I Tesla M3 light show">
@@ -1348,7 +1389,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/avicii-tribute-i-113924757" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="m3">
             <article class="card show-card">
               <span class="num">77</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="_1jBxntbX_U" aria-label="Play Avicii The Days ~ Part II Tesla M3 light show">
@@ -1360,7 +1401,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/avicii-days-part-113924667" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="m3">
             <article class="card show-card">
               <span class="num">78</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="UXdnL7N5gmU" aria-label="Play Avicii The Days ~ Part I Tesla M3 light show">
@@ -1372,7 +1413,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/avicii-days-part-113924315" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="">
             <article class="card show-card">
               <span class="num">79</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="fwYlxaTexU8" aria-label="Play Steve Aoki, Laidback Luke, Lil Jon ~ Turbulence Tesla light show">
@@ -1384,7 +1425,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/steve-aoki-luke-113924181" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="m3">
             <article class="card show-card">
               <span class="num">80</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="ORduDLzIYtg" aria-label="Play Grump - Recorded &amp; Produced by PDL Tesla M3 light show">
@@ -1396,7 +1437,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/grump-recorded-113923953" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="m3">
             <article class="card show-card">
               <span class="num">81</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="AbnlIZoKZgo" aria-label="Play Shaboozey - Tipsy/A bar song Mashup Remix Tesla M3 lightshow">
@@ -1408,7 +1449,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/shaboozey-tipsy-113923650" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="m3">
             <article class="card show-card">
               <span class="num">82</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="S3s88oLPKxo" aria-label="Play McyD’s I’m Luv’N it!  Tesla M3 light show #1">
@@ -1420,7 +1461,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/mcyds-im-luvn-it-113923552" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="m3">
             <article class="card show-card">
               <span class="num">83</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="30oYCpuQr_k" aria-label="Play Warren G&#x27;s Regulate ~ &quot;Mount Up&quot; Tesla M3 light show">
@@ -1432,7 +1473,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/warren-gs-mount-113923424" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="m3">
             <article class="card show-card">
               <span class="num">84</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="tnxjiS5Uf8M" aria-label="Play Black Sabbath War Pigs - Tesla M3 light show">
@@ -1444,7 +1485,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/black-sabbath-m3-113923225" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="m3">
             <article class="card show-card">
               <span class="num">85</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="146jEtc-Ab0" aria-label="Play Pearl Jam ~ The Fixer Tesla M3 light show">
@@ -1456,7 +1497,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/pearl-jam-fixer-113923032" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="m3">
             <article class="card show-card">
               <span class="num">86</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="gmIM8ryqTOE" aria-label="Play Ministry ~ Jesus Built My Hot Rod Tesla M3 light show">
@@ -1468,7 +1509,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/ministry-jesus-113922887" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="m3">
             <article class="card show-card">
               <span class="num">87</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="e7AgAp7I9AA" aria-label="Play Post Malone ~ I Had Some Help Tesla M3 lightshow">
@@ -1480,7 +1521,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/post-malone-i-m3-113922769" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="">
             <article class="card show-card">
               <span class="num">88</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="hTaBMjlSsBo" aria-label="Play Eminem ~ Without Me Hardwell Bootleg LIVE @ Tomorrowland">
@@ -1492,7 +1533,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/eminem-without-113922661" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="m3">
             <article class="card show-card">
               <span class="num">89</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="kgIXTP1G5UE" aria-label="Play War ~ Low Rider Tesla M3 light show">
@@ -1504,7 +1545,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/war-low-rider-m3-113922585" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="m3">
             <article class="card show-card">
               <span class="num">90</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="DZijerM2F-g" aria-label="Play Marshmello ~ Alone Tesla M3 lightshow">
@@ -1516,7 +1557,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/marshmello-alone-113922372" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="m3">
             <article class="card show-card">
               <span class="num">91</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="u3dAKWqFcDw" aria-label="Play Missy &quot;Misdemeanor&quot; Elliott Get Ur Freak On Remix Tesla M3 light show">
@@ -1528,7 +1569,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/missy-elliott-ur-113922174" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="m3">
             <article class="card show-card">
               <span class="num">92</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="b7JhljC7NDI" aria-label="Play Martin Garrix ~ Animals Tesla M3 lightshow">
@@ -1540,7 +1581,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/martin-garrix-m3-113922063" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="">
             <article class="card show-card">
               <span class="num">93</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="LvKe6KGLiTY" aria-label="Play Tiësto &amp; Ava Max~The Motto Remix Mashup Tesla light show">
@@ -1552,7 +1593,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/tiesto-ava-max-113921899" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="m3">
             <article class="card show-card">
               <span class="num">94</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="_rHBCwg2Fm8" aria-label="Play Egg Dude Tesla M3 light show">
@@ -1564,7 +1605,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/egg-dude-tesla-113921746" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="">
             <article class="card show-card">
               <span class="num">95</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="_WYXUhJPp4M" aria-label="Play Pedro ~ Tesla light show">
@@ -1576,7 +1617,7 @@
               <p><a href="https://www.patreon.com/ZeeBeav/posts/pedro-tesla-show-113921579" target="_blank" rel="noopener">Patreon</a></p>
             </article>
           </li>
-          <li>
+          <li data-veh="s3xy ct">
             <article class="card show-card">
               <span class="num">96</span>
               <div class="zoom play-thumb" role="button" tabindex="0" data-yt="dv5IS5nmVQ0" aria-label="Play Automotivo Amar - Ma Ma Ma Tesla S3XY+CT light show">
@@ -1741,6 +1782,247 @@
       reset.addEventListener("click", function () { q.value = ""; year = ""; apply(); q.focus(); });
       apply();
       tools.hidden = false;
+    })();
+  </script>
+  <script>
+    /* Show Finder (preview): car chips + sort, combined with the catalog search + year chips. Without JS the finder stays hidden. */
+    (function () {
+      var finder = document.getElementById("finder");
+      var list = document.getElementById("cat-list");
+      if (!finder || !list) return;
+      var q = document.getElementById("cat-q");
+      var yearChips = document.getElementById("cat-chips");
+      var count = document.getElementById("cat-count");
+      var carsBox = document.getElementById("finder-cars");
+      var sortBox = document.getElementById("finder-sorts");
+      var status = document.getElementById("finder-status");
+      var clearBtn = document.getElementById("finder-clear");
+      var reset = document.getElementById("cat-reset");
+      var CARS = [
+        { id: "", label: "All cars", match: null },
+        { id: "m3", label: "Model 3", match: function (v) { return v.indexOf("s3xy") !== -1 || v.indexOf("m3") !== -1; } },
+        { id: "my", label: "Model Y", match: function (v) { return v.indexOf("s3xy") !== -1 || v.indexOf("juniper") !== -1; } },
+        { id: "ms", label: "Model S", match: function (v) { return v.indexOf("s3xy") !== -1; } },
+        { id: "mx", label: "Model X", match: function (v) { return v.indexOf("s3xy") !== -1; } },
+        { id: "ct", label: "Cybertruck", match: function (v) { return v.indexOf("ct") !== -1; } }
+      ];
+      var TAGS = [["s3xy", "S3XY"], ["m3", "Model 3"], ["juniper", "Juniper"], ["ct", "Cybertruck"]];
+      var SORTS = [{ id: "new", label: "Newest first" }, { id: "old", label: "Oldest first" }];
+      var lis = Array.prototype.slice.call(list.children);
+      var orig = lis.slice();
+      lis.forEach(function (li, i) {
+        li.__zbIdx = i;
+        var v = (li.getAttribute("data-veh") || "").split(/\s+/).filter(Boolean);
+        li.__zbVeh = v;
+        var meta = li.querySelector("p.meta");
+        var t = meta ? Date.parse(meta.textContent.trim()) : NaN;
+        li.__zbDate = isNaN(t) ? 0 : t;
+        if (v.length && meta && !li.querySelector(".veh-tags")) {
+          var box = document.createElement("p");
+          box.className = "veh-tags";
+          box.setAttribute("aria-label", "Vehicle versions");
+          TAGS.forEach(function (tg) {
+            if (v.indexOf(tg[0]) === -1) return;
+            var s = document.createElement("span"); s.className = "veh-tag"; s.textContent = tg[1]; box.appendChild(s);
+          });
+          meta.parentNode.insertBefore(box, meta.nextSibling);
+        }
+      });
+      var car = "", sort = "new";
+      function carById(id) { for (var i = 0; i < CARS.length; i++) if (CARS[i].id === id) return CARS[i]; return CARS[0]; }
+      function chip(box, attr, val, label, n, onClick) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "f-chip"; b.setAttribute(attr, val); b.setAttribute("aria-pressed", "false");
+        b.appendChild(document.createTextNode(label));
+        if (n !== null) { var c = document.createElement("span"); c.className = "cat-n"; c.textContent = n; c.setAttribute("aria-hidden", "true"); b.appendChild(c); b.setAttribute("aria-label", label + ", " + n + " shows"); }
+        b.addEventListener("click", function () { onClick(val); });
+        box.appendChild(b);
+      }
+      CARS.forEach(function (c) {
+        var n = c.match ? lis.filter(function (li) { return c.match(li.__zbVeh); }).length : lis.length;
+        chip(carsBox, "data-car", c.id, c.label, n, function (val) { car = (car === val) ? "" : val; base(); update(true); });
+      });
+      SORTS.forEach(function (s) { chip(sortBox, "data-sort", s.id, s.label, null, function (val) { sort = val; update(true); }); });
+      function currentYear() {
+        var p = yearChips && yearChips.querySelector('.cat-chip[aria-pressed="true"]');
+        return p ? (p.getAttribute("data-year") || "") : "";
+      }
+      function reorder() {
+        var arr = orig.slice();
+        if (sort === "old") arr.sort(function (a, b) { return (a.__zbDate - b.__zbDate) || (b.__zbIdx - a.__zbIdx); });
+        var cur = Array.prototype.slice.call(list.children);
+        var same = arr.every(function (li, i) { return cur[i] === li; });
+        if (!same) arr.forEach(function (li) { list.appendChild(li); });
+      }
+      function base() { if (q) q.dispatchEvent(new Event("input")); }
+      function update(fromFinder) {
+        var c = carById(car);
+        if (c.match) lis.forEach(function (li) { if (!c.match(li.__zbVeh)) li.setAttribute("hidden", ""); });
+        reorder();
+        Array.prototype.forEach.call(carsBox.children, function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-car") === car ? "true" : "false"); });
+        Array.prototype.forEach.call(sortBox.children, function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-sort") === sort ? "true" : "false"); });
+        var shown = lis.filter(function (li) { return !li.hasAttribute("hidden"); }).length;
+        var year = currentYear();
+        var term = q ? q.value.trim() : "";
+        var parts = [];
+        if (c.match) parts.push("for " + c.label);
+        if (year) parts.push("from " + year);
+        if (term) parts.push("matching \u201c" + term + "\u201d");
+        status.textContent = shown + (shown === 1 ? " show " : " shows ") + parts.join(" ") + (sort === "old" ? " \u00b7 oldest first" : "");
+        clearBtn.hidden = !(car || sort !== "new");
+        if (count && c.match) count.textContent = "Showing " + shown + " of " + lis.length + " \u00b7 " + c.label;
+        if (fromFinder) writeHash();
+      }
+      function writeHash() {
+        var h = [];
+        if (car) h.push("car=" + car);
+        if (sort !== "new") h.push("sort=" + sort);
+        var url = location.pathname + location.search + (h.length ? "#finder?" + h.join("&") : (location.hash.indexOf("#finder") === 0 ? "#finder" : location.hash));
+        try { history.replaceState(null, "", url); } catch (e) {}
+      }
+      function readHash() {
+        var m = location.hash.match(/^#finder(?:\?(.*))?$/);
+        if (!m) return false;
+        var p = new URLSearchParams(m[1] || "");
+        var c = p.get("car") || "";
+        car = carById(c).id === c ? c : "";
+        sort = p.get("sort") === "old" ? "old" : "new";
+        return true;
+      }
+      /* Run after the existing search script has applied its own filter. */
+      if (q) q.addEventListener("input", function () { setTimeout(function () { update(false); }, 0); });
+      var clearQ = document.getElementById("cat-clear");
+      if (clearQ) clearQ.addEventListener("click", function () { setTimeout(function () { update(false); }, 0); });
+      if (yearChips) yearChips.addEventListener("click", function () { setTimeout(function () { update(false); }, 0); });
+      if (reset) reset.addEventListener("click", function () { car = ""; sort = "new"; setTimeout(function () { base(); update(true); }, 0); });
+      clearBtn.addEventListener("click", function () {
+        car = ""; sort = "new";
+        if (q && q.value) { q.value = ""; q.dispatchEvent(new Event("input")); }
+        var all = yearChips && yearChips.querySelector('.cat-chip[data-year=""]');
+        if (all && currentYear()) all.click();
+        update(true);
+      });
+      window.addEventListener("hashchange", function () { if (readHash()) { base(); update(false); } });
+      var fromHash = readHash();
+      finder.hidden = false;
+      if (fromHash) base();
+      update(false);
+      if (fromHash) setTimeout(function () { finder.scrollIntoView({ block: "start" }); }, 50);
+    })();
+  </script>
+  <script>
+    /* Live previews (preview): muted looping YouTube preview on hover (mouse) or when scrolled into view (touch).
+       No iframe exists until a card is hovered / in view; one preview at a time; the still image stays underneath. */
+    (function () {
+      var thumbs = Array.prototype.filter.call(document.querySelectorAll(".play-thumb[data-yt]"), function (el) { return el.getAttribute("data-yt"); });
+      if (!thumbs.length) return;
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) return;
+      var mm = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
+      /* Headless Chrome reports no hover/pointer at all, so fall back to touch capability. */
+      var hoverable = mm("(hover: hover)") || (!mm("(pointer: coarse)") && !(navigator.maxTouchPoints > 0));
+      var current = null, hoverTimer = null, io = null;
+      var START = 5, LOOP_AT = 20, REVEAL_AT = 9;
+      function stop(el) {
+        if (!el) return;
+        var f = el.querySelector("iframe.lp-frame"); if (f) f.remove();
+        var b = el.querySelector(".lp-badge"); if (b) b.remove();
+        clearTimeout(el.__lpFail);
+        el.classList.remove("lp-previewing");
+        el.classList.remove("lp-on");
+        if (current === el) current = null;
+      }
+      function start(el) {
+        if (el.classList.contains("playing") || el.classList.contains("lp-previewing")) return;
+        if (document.hidden) return;
+        if (current) stop(current);
+        var id = el.getAttribute("data-yt");
+        var f = document.createElement("iframe");
+        f.className = "lp-frame";
+        f.setAttribute("tabindex", "-1");
+        f.setAttribute("aria-hidden", "true");
+        f.setAttribute("allow", "autoplay; encrypted-media");
+        f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&mute=1&controls=0&loop=1&playlist=" + id +
+          "&start=" + START + "&end=" + LOOP_AT + "&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&enablejsapi=1";
+        f.addEventListener("load", function () {
+          try {
+            f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1 }), "*");
+            f.contentWindow.postMessage(JSON.stringify({ event: "command", func: "unloadModule", args: ["captions"] }), "*");
+            f.contentWindow.postMessage(JSON.stringify({ event: "command", func: "unloadModule", args: ["cc"] }), "*");
+          } catch (e) {}
+        });
+        /* If the clip never starts (blocked, unavailable), drop the preview and keep the still image. */
+        el.__lpFail = setTimeout(function () { if (el.classList.contains("lp-previewing") && !f.classList.contains("lp-on")) stop(el); }, 8000);
+        var b = document.createElement("span");
+        b.className = "lp-badge"; b.setAttribute("aria-hidden", "true"); b.textContent = "Preview \u00b7 muted";
+        el.classList.add("lp-previewing");
+        el.appendChild(f); el.appendChild(b);
+        current = el;
+      }
+      window.addEventListener("message", function (e) {
+        if (!current || typeof e.data !== "string" || !/youtube/.test(e.origin)) return;
+        var f = current.querySelector("iframe.lp-frame");
+        if (!f || e.source !== f.contentWindow) return;
+        var d; try { d = JSON.parse(e.data); } catch (x) { return; }
+        var t = d && d.info && typeof d.info.currentTime === "number" ? d.info.currentTime : null;
+        if (t !== null && t >= LOOP_AT - 0.6) { try { f.contentWindow.postMessage(JSON.stringify({ event: "command", func: "seekTo", args: [START, true] }), "*"); } catch (x) {} }
+        if (d && d.event === "onError") { stop(current); return; }
+        if (d && d.info && d.info.playerState !== undefined) f.__lpState = d.info.playerState;
+        var st = f.__lpState;
+        /* Reveal only once real frames are rolling (past YouTube's start poster/controls), and hide again
+           during the loop restart so the still image shows instead of YouTube's paused poster. */
+        if (st === 1 && t !== null && t >= REVEAL_AT && t < LOOP_AT - 0.3) { clearTimeout(current.__lpFail); f.classList.add("lp-on"); current.classList.add("lp-on"); }
+        else if (f.classList.contains("lp-on") && (st === 2 || st === 0 || st === -1 || (t !== null && (t < REVEAL_AT - 0.5 || t >= LOOP_AT - 0.3)))) { f.classList.remove("lp-on"); current.classList.remove("lp-on"); }
+        if (d && d.info && d.info.playerState === 1 && !f.__lpCC) { f.__lpCC = true;
+          try { f.contentWindow.postMessage(JSON.stringify({ event: "command", func: "unloadModule", args: ["captions"] }), "*");
+                f.contentWindow.postMessage(JSON.stringify({ event: "command", func: "unloadModule", args: ["cc"] }), "*"); } catch (x) {} }
+      });
+      /* Click / Enter still opens the full player with sound, exactly as before. */
+      thumbs.forEach(function (el) {
+        el.addEventListener("click", function () { if (el.classList.contains("lp-previewing")) stop(el); }, true);
+        el.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && el.classList.contains("lp-previewing")) stop(el); }, true);
+      });
+      if (hoverable) {
+        thumbs.forEach(function (el) {
+          el.addEventListener("mouseenter", function () {
+            clearTimeout(hoverTimer);
+            hoverTimer = setTimeout(function () { start(el); }, 350);
+          });
+          el.addEventListener("mouseleave", function () {
+            clearTimeout(hoverTimer);
+            if (el.classList.contains("lp-previewing") && !el.classList.contains("playing")) stop(el);
+          });
+        });
+      } else if ("IntersectionObserver" in window) {
+        var visible = [];
+        var pick = function () {
+          var mid = window.innerHeight / 2, best = null, bd = Infinity;
+          visible.forEach(function (el) {
+            if (el.closest("[hidden]")) return;
+            var r = el.getBoundingClientRect();
+            if (r.width === 0) return;
+            var d = Math.abs((r.top + r.bottom) / 2 - mid);
+            if (d < bd) { bd = d; best = el; }
+          });
+          if (best && best !== current) { clearTimeout(hoverTimer); hoverTimer = setTimeout(function () { start(best); }, 300); }
+          if (!best && current && !current.classList.contains("playing")) stop(current);
+        };
+        io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            var i = visible.indexOf(en.target);
+            if (en.isIntersecting && en.intersectionRatio >= 0.6) { if (i === -1) visible.push(en.target); }
+            else if (i !== -1) visible.splice(i, 1);
+          });
+          pick();
+        }, { threshold: [0, 0.6, 1] });
+        /* Nothing loads until the visitor actually scrolls, so the initial page load has no preview iframes. */
+        var st = null, scrolled = false;
+        window.addEventListener("scroll", function () {
+          if (!scrolled) { scrolled = true; thumbs.forEach(function (el) { io.observe(el); }); return; }
+          clearTimeout(st); st = setTimeout(pick, 120);
+        }, { passive: true });
+      }
+      document.addEventListener("visibilitychange", function () { if (document.hidden && current) stop(current); });
     })();
   </script>
 </body>
