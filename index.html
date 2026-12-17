@@ -1227,7 +1227,7 @@
   <script>
   /* GA4 outbound click tracking + card_name + scroll depth (2026-12-15) */
   (function(){
-    var CARDS=[['.eruption-eddie','eruption_eddie'],['#let-em-know','let_em_know'],['.hl-bonus','jingle_bell_remix'],['.hl-guest','tesla_tim_songs'],['#holiday-shows','holiday_light_shows'],['#zeebeav-method','zeebeav_method_book'],['#gimme-dat','gimme_dat'],['#lab-tested','tlgen_blackbox'],['#cyberfest','cyberfest'],['.hero-main','hero'],['#howto','how_to'],['#tank','latest_sequences'],['#watch','top10_youtube'],['#download','free_light_shows'],['#learn','learn'],['#shop','shop'],['#lab','tank_lab'],['#inside-lab','inside_lab'],['#follow','follow'],['header','header_nav'],['footer','footer']];
+    var CARDS=[['#xmaspackModal','xmaspack_2026'],['.eruption-eddie','eruption_eddie'],['#let-em-know','let_em_know'],['.hl-bonus','jingle_bell_remix'],['.hl-guest','tesla_tim_songs'],['#holiday-shows','holiday_light_shows'],['#zeebeav-method','zeebeav_method_book'],['#gimme-dat','gimme_dat'],['#lab-tested','tlgen_blackbox'],['#cyberfest','cyberfest'],['.hero-main','hero'],['#howto','how_to'],['#tank','latest_sequences'],['#watch','top10_youtube'],['#download','free_light_shows'],['#learn','learn'],['#shop','shop'],['#lab','tank_lab'],['#inside-lab','inside_lab'],['#follow','follow'],['header','header_nav'],['footer','footer']];
     function cardName(a){for(var i=0;i<CARDS.length;i++){if(a.closest(CARDS[i][0]))return CARDS[i][1];}return null;}
     document.addEventListener('click',function(e){
       var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
@@ -1340,6 +1340,7 @@
     function open(){ last=document.activeElement; m.hidden=false; m.classList.add('open'); document.documentElement.classList.add('xpm-lock'); var f=m.querySelector('.xpm-choice'); if(f) f.focus({preventScroll:true}); }
     function close(){ m.classList.remove('open'); m.hidden=true; document.documentElement.classList.remove('xpm-lock'); if(last&&last.focus) last.focus({preventScroll:true}); }
     btn.addEventListener('click', open);
+    btn.addEventListener('click', function(){ if(typeof gtag==='function'){ gtag('event','card_click',{card_name:'xmaspack_2026',link_text:'2026 Xmas Pack Gift',destination:'popup',transport_type:'beacon'}); } });
     m.addEventListener('click', function(e){ if(e.target===m || e.target.closest('.xpm-close')) close(); else if(e.target.closest('.xpm-choice')) setTimeout(close, 300); });
     document.addEventListener('keydown', function(e){
       if(!m.classList.contains('open')) return;
