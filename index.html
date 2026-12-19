@@ -848,7 +848,7 @@
               <p class="sbm-ver">Live at the Print Shop &middot; Shorter version</p>
               <p class="sbm-cars">S3XY &middot; Juniper &middot; Cybertruck</p>
               <div class="sbm-btns">
-                <a class="btn btn-gold" href="https://github.com/ZeeBeav/ZeeBeav.github.io/releases/download/stand-by-me-2026/ZeeBeav_StandByMe_PrintShop.zip" download="ZeeBeav_StandByMe_PrintShop.zip">Free download &middot; 22.8 MB ZIP</a>
+                <a class="btn btn-gold" href="https://github.com/ZeeBeav/ZeeBeav.github.io/releases/download/stand-by-me-2026/ZeeBeav_StandByMe_PrintShop.zip" download="ZeeBeav_StandByMe_PrintShop.zip" data-sbm="stand_by_me_print_shop">Free download &middot; 22.8 MB ZIP</a>
                 <span class="sbm-soon">Video coming soon</span>
               </div>
             </article>
@@ -858,8 +858,8 @@
               <p class="sbm-ver">Live at Red Rocks &middot; Longer version</p>
               <p class="sbm-cars">S3XY &middot; Juniper &middot; Cybertruck</p>
               <div class="sbm-btns">
-                <a class="btn btn-gold" href="https://github.com/ZeeBeav/ZeeBeav.github.io/releases/download/stand-by-me-2026/ZeeBeav_StandByMe_RedRocks.zip" download="ZeeBeav_StandByMe_RedRocks.zip">Free download &middot; 35.5 MB ZIP</a>
-                <a class="btn btn-ghost" href="https://youtu.be/lbL2FR-QgFk" target="_blank" rel="noopener">Watch on YouTube</a>
+                <a class="btn btn-gold" href="https://github.com/ZeeBeav/ZeeBeav.github.io/releases/download/stand-by-me-2026/ZeeBeav_StandByMe_RedRocks.zip" download="ZeeBeav_StandByMe_RedRocks.zip" data-sbm="stand_by_me_red_rocks">Free download &middot; 35.5 MB ZIP</a>
+                <a class="btn btn-ghost" data-sbm="stand_by_me_red_rocks" href="https://youtu.be/lbL2FR-QgFk" target="_blank" rel="noopener">Watch on YouTube</a>
               </div>
             </article>
           </div>
@@ -1343,6 +1343,7 @@
       else if(/toybox|teslalightshare|xlights/.test(host)||a.hasAttribute('download')||/\.(zip|fseq|xsq)$/i.test(u.pathname))ev='download_click';
       var p={link_url:h,link_text:(a.textContent||a.getAttribute('aria-label')||'').trim().slice(0,100),destination:host,transport_type:'beacon'};
       if(card)p.card_name=card;
+      var sbm=a.getAttribute('data-sbm'); if(sbm){p.card_name='stand_by_me'; p.show_name=sbm;}
       if(ev){gtag('event',ev,p);}
       else if(card){gtag('event','card_click',p);}
     },true);

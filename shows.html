@@ -486,13 +486,13 @@
           <li data-veh="s3xy juniper ct">
             <article class="card show-card">
               <span class="num">01</span>
-              <div class="zoom play-thumb sbm-thumb" role="button" tabindex="0" data-yt="lbL2FR-QgFk" aria-label="Play Stephen Wilson Jr. &amp; Brandi Carlile ~ Stand By Me (Live at Red Rocks)">
+              <div class="zoom play-thumb sbm-thumb" role="button" tabindex="0" data-sbm="stand_by_me_red_rocks" data-yt="lbL2FR-QgFk" aria-label="Play Stephen Wilson Jr. &amp; Brandi Carlile ~ Stand By Me (Live at Red Rocks)">
                 <img src="/assets/stand-by-me-red-rocks.webp" alt="Stephen Wilson Jr. and Brandi Carlile perform Stand By Me at Red Rocks" loading="lazy" decoding="async"/>
                 <span class="play-icon" aria-hidden="true"></span>
               </div>
-              <h2><a href="https://youtu.be/lbL2FR-QgFk" target="_blank" rel="noopener">Stephen Wilson Jr. &amp; Brandi Carlile ~ Stand By Me (Live at Red Rocks)</a></h2>
+              <h2><a data-sbm="stand_by_me_red_rocks" href="https://youtu.be/lbL2FR-QgFk" target="_blank" rel="noopener">Stephen Wilson Jr. &amp; Brandi Carlile ~ Stand By Me (Live at Red Rocks)</a></h2>
               <p class="meta">Dec 19, 2026</p>
-              <p><a class="sbm-dl" href="https://github.com/ZeeBeav/ZeeBeav.github.io/releases/download/stand-by-me-2026/ZeeBeav_StandByMe_RedRocks.zip" download="ZeeBeav_StandByMe_RedRocks.zip">Free download &middot; 35.5 MB ZIP</a> &middot; <a href="https://youtu.be/lbL2FR-QgFk" target="_blank" rel="noopener">YouTube</a></p>
+              <p><a class="sbm-dl" href="https://github.com/ZeeBeav/ZeeBeav.github.io/releases/download/stand-by-me-2026/ZeeBeav_StandByMe_RedRocks.zip" download="ZeeBeav_StandByMe_RedRocks.zip" data-sbm="stand_by_me_red_rocks">Free download &middot; 35.5 MB ZIP</a> &middot; <a data-sbm="stand_by_me_red_rocks" href="https://youtu.be/lbL2FR-QgFk" target="_blank" rel="noopener">YouTube</a></p>
             </article>
           </li>
           <li data-veh="s3xy juniper ct">
@@ -501,9 +501,9 @@
               <div class="zoom sbm-thumb">
                 <img src="/assets/stand-by-me-print-shop.webp" alt="Stephen Wilson Jr. Stand By Me, live at the print shop, cover art" loading="lazy" decoding="async"/>
               </div>
-              <h2><a href="https://github.com/ZeeBeav/ZeeBeav.github.io/releases/download/stand-by-me-2026/ZeeBeav_StandByMe_PrintShop.zip" download="ZeeBeav_StandByMe_PrintShop.zip">Stephen Wilson Jr. ~ Stand By Me (Live at the Print Shop)</a></h2>
+              <h2><a href="https://github.com/ZeeBeav/ZeeBeav.github.io/releases/download/stand-by-me-2026/ZeeBeav_StandByMe_PrintShop.zip" download="ZeeBeav_StandByMe_PrintShop.zip" data-sbm="stand_by_me_print_shop">Stephen Wilson Jr. ~ Stand By Me (Live at the Print Shop)</a></h2>
               <p class="meta">Dec 19, 2026</p>
-              <p><a class="sbm-dl" href="https://github.com/ZeeBeav/ZeeBeav.github.io/releases/download/stand-by-me-2026/ZeeBeav_StandByMe_PrintShop.zip" download="ZeeBeav_StandByMe_PrintShop.zip">Free download &middot; 22.8 MB ZIP</a></p>
+              <p><a class="sbm-dl" href="https://github.com/ZeeBeav/ZeeBeav.github.io/releases/download/stand-by-me-2026/ZeeBeav_StandByMe_PrintShop.zip" download="ZeeBeav_StandByMe_PrintShop.zip" data-sbm="stand_by_me_print_shop">Free download &middot; 22.8 MB ZIP</a></p>
             </article>
           </li>
           <li data-veh="">
@@ -1734,8 +1734,18 @@
     });
   </script>
   <script>
-  /* GA4 outbound click tracking */
+  /* GA4 outbound click tracking + per-show names + inline play tracking for every show thumbnail (2026-12-19) */
   (function(){
+    function showInfo(el){
+      var sbm=el.getAttribute&&el.getAttribute('data-sbm');
+      var card=el.closest?el.closest('.show-card'):null;
+      var h=card?card.querySelector('h2'):null;
+      var title=h?(h.textContent||'').replace(/\s+/g,' ').trim().slice(0,100):'';
+      var info={};
+      if(sbm){info.card_name='stand_by_me';info.show_name=sbm;}
+      else if(card){info.card_name=card.closest('#popular')?'shows_popular':'shows_catalog';if(title)info.show_name=title;}
+      return info;
+    }
     document.addEventListener('click',function(e){
       var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
       if(!a||typeof gtag!=='function')return;
@@ -1745,8 +1755,24 @@
       else if(/(^|\.)(youtube\.com|youtu\.be)$/.test(host))ev='youtube_click';
       else if(/toybox|teslalightshare|xlights/.test(host)||a.hasAttribute('download')||/\.(zip|fseq|xsq)$/i.test(u.pathname))ev='download_click';
       if(!ev)return;
-      gtag('event',ev,{link_url:h,link_text:(a.textContent||a.getAttribute('aria-label')||'').trim().slice(0,100),destination:host,transport_type:'beacon'});
+      var p={link_url:h,link_text:(a.textContent||a.getAttribute('aria-label')||'').trim().slice(0,100),destination:host,transport_type:'beacon'};
+      var si=showInfo(a); for(var k in si)p[k]=si[k];
+      gtag('event',ev,p);
     },true);
+    /* Inline play-on-tap thumbnails (not links): every show thumbnail */
+    function thumbPlay(e){
+      var t=e.target&&e.target.closest?e.target.closest('.play-thumb'):null;
+      if(!t||typeof gtag!=='function')return;
+      if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;
+      if(t.classList.contains('playing'))return;
+      var id=t.getAttribute('data-yt')||''; if(!id)return;
+      var p={card_name:'shows_catalog',video_id:id,link_text:(t.getAttribute('aria-label')||'Play').slice(0,100),destination:'youtube-nocookie.com',transport_type:'beacon'};
+      var si=showInfo(t); for(var k in si)p[k]=si[k];
+      if(!p.show_name)p.show_name=p.link_text.replace(/^Play\s+/,'');
+      gtag('event','youtube_click',p);
+    }
+    document.addEventListener('click',thumbPlay,true);
+    document.addEventListener('keydown',thumbPlay,true);
   })();
   </script>
   <script>
