@@ -756,6 +756,14 @@
       .sbm-art img { max-height:340px; }
       .sbm-side h3 { font-size:1.25rem; }
     }
+    /* FOOL'S GOLD FEATURE 2026-12-19 (staged preview, not pushed) */
+    .hero-grid > #fools-gold { grid-column:1 / -1; order:2; width:100%; margin:8px 0 2px; scroll-margin-top:72px; }
+    #fools-gold .fg-art { display:flex; align-items:center; justify-content:center; width:100%; margin-top:14px; }
+    #fools-gold .fg-art picture { display:contents; }
+    #fools-gold .fg-art img { display:block; width:auto; height:auto; max-width:100%; max-height:420px; border-radius:12px; border:1px solid rgba(245,230,163,.45); box-shadow:0 6px 18px rgba(0,0,0,.55); }
+    #fools-gold .fg-cars { margin:0 0 12px; color:#7AD1FF; font-size:.92rem; font-weight:650; }
+    @media (min-width:901px) { #fools-gold { grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr); } #fools-gold .fg-art { margin-top:0; } #fools-gold .fg-art img { max-height:440px; } }
+    @media (max-width:900px) { #fools-gold .fg-art img { max-height:360px; } }
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ZeeBeav","url":"https://zeebeav.com/","logo":"https://zeebeav.com/ZeeBeavHiResLogoWB.png","description":"Free Tesla and Cybertruck light shows, made in Marietta, GA.","sameAs":["https://www.youtube.com/@zeebeav","https://x.com/ZeeBeav","https://www.instagram.com/zeebeav/","https://www.patreon.com/ZeeBeav"]}</script>
 </head>
@@ -806,7 +814,7 @@
         <p><span class="promise-pill">Every show is free · No paywall · No account required</span></p>
         <div class="btns">
           <a class="btn btn-gold" href="https://www.patreon.com/ZeeBeav" target="_blank" rel="noopener" data-download="patreon">Download Free Shows</a>
-          <a class="btn btn-blue btn-catalog" href="/shows.html#catalog">Browse all 98 unique shows <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-blue btn-catalog" href="/shows.html#catalog">Browse all 99 unique shows <span aria-hidden="true">&rarr;</span></a>
           <a class="btn btn-blue" href="/shows.html">Watch the Shows</a>
           <a class="btn btn-book" href="/TZM/?from=hero">Get the Book</a>
         </div>
@@ -816,6 +824,22 @@
         <p class="meta">Marietta, GA · Husband, dad of 2 · <a href="#lab">Meet TANK</a> · <a href="#inside-lab">Look INSIDE The Lab!</a></p>
 
         </div>
+        <!-- FOOL'S GOLD FEATURE 2026-12-19 (staged preview, not pushed) -->
+        <article class="cf-promo" id="fools-gold" aria-labelledby="fgHead">
+          <div class="cf-info">
+            <p class="cf-flag">&#9733; New release</p>
+            <h2 id="fgHead">Fool's Gold ~ Buffalo Traffic Jam</h2>
+            <p class="cf-when">Just dropped &middot; Free download</p>
+            <p class="cf-copy">Free Tesla light show by ZeeBeav. Plug it in and light it up.</p>
+            <p class="fg-cars">S3XY &middot; Juniper &middot; Cybertruck</p>
+            <div class="cf-btns">
+              <a class="btn btn-gold" href="https://github.com/ZeeBeav/ZeeBeav.github.io/releases/download/fools-gold-2026/ZeeBeav_FoolsGold.zip" download="ZeeBeav_FoolsGold.zip" data-fg="fools_gold">Free download &middot; 18.1 MB ZIP</a>
+              <a class="btn btn-ghost" data-fg="fools_gold" href="https://youtu.be/2GSJHJfCJDc" target="_blank" rel="noopener">Watch on YouTube</a>
+            </div>
+          </div>
+          <div class="fg-art"><picture><source srcset="/assets/fools-gold-cover.webp" type="image/webp"><img src="/assets/fools-gold-cover.jpg" width="480" height="640" alt="Fool's Gold by Buffalo Traffic Jam cover art" loading="lazy" decoding="async" /></picture></div>
+        </article>
+        <!-- /FOOL'S GOLD FEATURE -->
         <!-- LET EM KNOW FEATURE 2026-12-13 -->
         <article class="cf-promo lek-feature" id="let-em-know" aria-labelledby="lekHead">
           <div class="cf-info">
@@ -1330,7 +1354,7 @@
   <script>
   /* GA4 outbound click tracking + card_name + scroll depth (2026-12-15) */
   (function(){
-    var CARDS=[['#stand-by-me','stand_by_me'],['#as-featured-on','as_featured_on'],['#xmaspackModal','xmaspack_2026'],['.eruption-eddie','eruption_eddie'],['#let-em-know','let_em_know'],['.hl-bonus','jingle_bell_remix'],['.hl-guest','tesla_tim_songs'],['#holiday-shows','holiday_light_shows'],['#zeebeav-method','zeebeav_method_book'],['#gimme-dat','gimme_dat'],['#lab-tested','tlgen_blackbox'],['#cyberfest','cyberfest'],['.hero-main','hero'],['#howto','how_to'],['#tank','latest_sequences'],['#watch','top10_youtube'],['#download','free_light_shows'],['#learn','learn'],['#shop','shop'],['#lab','tank_lab'],['#inside-lab','inside_lab'],['#follow','follow'],['header','header_nav'],['footer','footer']];
+    var CARDS=[['#fools-gold','fools_gold'],['#stand-by-me','stand_by_me'],['#as-featured-on','as_featured_on'],['#xmaspackModal','xmaspack_2026'],['.eruption-eddie','eruption_eddie'],['#let-em-know','let_em_know'],['.hl-bonus','jingle_bell_remix'],['.hl-guest','tesla_tim_songs'],['#holiday-shows','holiday_light_shows'],['#zeebeav-method','zeebeav_method_book'],['#gimme-dat','gimme_dat'],['#lab-tested','tlgen_blackbox'],['#cyberfest','cyberfest'],['.hero-main','hero'],['#howto','how_to'],['#tank','latest_sequences'],['#watch','top10_youtube'],['#download','free_light_shows'],['#learn','learn'],['#shop','shop'],['#lab','tank_lab'],['#inside-lab','inside_lab'],['#follow','follow'],['header','header_nav'],['footer','footer']];
     function cardName(a){for(var i=0;i<CARDS.length;i++){if(a.closest(CARDS[i][0]))return CARDS[i][1];}return null;}
     document.addEventListener('click',function(e){
       var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
@@ -1344,6 +1368,7 @@
       var p={link_url:h,link_text:(a.textContent||a.getAttribute('aria-label')||'').trim().slice(0,100),destination:host,transport_type:'beacon'};
       if(card)p.card_name=card;
       var sbm=a.getAttribute('data-sbm'); if(sbm){p.card_name='stand_by_me'; p.show_name=sbm;}
+      var fg=a.getAttribute('data-fg'); if(fg){p.card_name='fools_gold'; p.show_name=fg;}
       if(ev){gtag('event',ev,p);}
       else if(card){gtag('event','card_click',p);}
     },true);
