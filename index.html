@@ -642,6 +642,14 @@
     .hl-row { padding:6px 10px; }
     .hl-dj { margin-top:8px; padding-top:8px; }
     .eruption-eddie { margin:0 auto 2px; }
+    /* JAM SESSION ICON LINK 2026-12-22 */
+    .patreon-icons { display:flex; justify-content:center; align-items:center; gap:14px; margin:0 auto 2px; }
+    .patreon-icons .eruption-eddie, .patreon-icons .jam-session { margin:0; }
+    .jam-session { display:block; width:64px; height:64px; border-radius:12px; overflow:hidden; line-height:0; box-shadow:0 2px 8px rgba(0,0,0,.35); transition:transform .18s ease, box-shadow .18s ease; }
+    .jam-session img { display:block; width:100%; height:100%; }
+    .jam-session:hover, .jam-session:focus-visible { transform:translateY(-3px); box-shadow:0 8px 18px rgba(0,0,0,.5); }
+    .jam-session:focus-visible { outline:2px solid #F5E6A3; outline-offset:3px; }
+    @media (prefers-reduced-motion: reduce) { .jam-session { transition:none; } .jam-session:hover, .jam-session:focus-visible { transform:none; } }
     @media (max-width:900px) {
       .cf-promo, .lab-promo { padding:12px; }
       .cf-promo h2, .lab-promo h2 { font-size:1.2rem; margin-bottom:4px; }
@@ -838,7 +846,7 @@
         <p><span class="promise-pill">Every show is free · No paywall · No account required</span></p>
         <div class="btns">
           <a class="btn btn-gold" href="https://www.patreon.com/ZeeBeav" target="_blank" rel="noopener" data-download="patreon">Download Free Shows</a>
-          <a class="btn btn-blue btn-catalog" href="/shows.html#catalog">Browse all 100 unique shows <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-blue btn-catalog" href="/shows.html#catalog">Browse all 101 unique shows <span aria-hidden="true">&rarr;</span></a>
           <a class="btn btn-blue" href="/shows.html">Watch the Shows</a>
           <a class="btn btn-book" href="/TZM/?from=hero">Get the Book</a>
         </div>
@@ -1006,7 +1014,11 @@
         </aside>
       </div>
       <!-- ERUPTION EDDIE ICON LINK 2026-12-14 -->
+      <div class="patreon-icons">
       <a class="eruption-eddie" href="https://www.patreon.com/ZeeBeav/posts/eruption-eddie-178283787" target="_blank" rel="noopener" aria-label="Eruption Eddie" title="Eruption Eddie"><img src="/assets/eruption-eddie-icon.webp" width="64" height="64" alt="Eruption Eddie" loading="lazy" decoding="async" /></a>
+      <!-- JAM SESSION ICON LINK 2026-12-22 -->
+      <a class="jam-session" href="https://www.patreon.com/ZeeBeav/posts/emmet-otters-jug-179047221" target="_blank" rel="noopener" aria-label="Emmet Otter&#39;s Jug Band Christmas &#39;Jam Session&#39; Tesla Light show" title="Emmet Otter&#39;s Jug Band Christmas &#39;Jam Session&#39; Tesla Light show"><img src="/assets/jam-session-icon.webp" width="64" height="64" alt="Emmet Otter&#39;s Jug Band Christmas &#39;Jam Session&#39; Tesla Light show" loading="lazy" decoding="async" /></a>
+      </div>
           <article class="cf-promo" id="gimme-dat" aria-labelledby="gimmeDatHead">
             <div class="cf-info">
               <h2 id="gimmeDatHead">Morten ~ Gimme Dat!</h2>
@@ -1392,7 +1404,7 @@
   <script>
   /* GA4 outbound click tracking + card_name + scroll depth (2026-12-15) */
   (function(){
-    var CARDS=[['#zbtv-show-100','zbtv_show_100'],['#fools-gold','fools_gold'],['#stand-by-me','stand_by_me'],['#as-featured-on','as_featured_on'],['#xmaspackModal','xmaspack_2026'],['.eruption-eddie','eruption_eddie'],['#let-em-know','let_em_know'],['.hl-bonus','jingle_bell_remix'],['.hl-guest','tesla_tim_songs'],['#holiday-shows','holiday_light_shows'],['#zeebeav-method','zeebeav_method_book'],['#gimme-dat','gimme_dat'],['#lab-tested','tlgen_blackbox'],['#cyberfest','cyberfest'],['.hero-main','hero'],['#howto','how_to'],['#tank','latest_sequences'],['#watch','top10_youtube'],['#download','free_light_shows'],['#learn','learn'],['#shop','shop'],['#lab','tank_lab'],['#inside-lab','inside_lab'],['#follow','follow'],['header','header_nav'],['footer','footer']];
+    var CARDS=[['#zbtv-show-100','zbtv_show_100'],['#fools-gold','fools_gold'],['#stand-by-me','stand_by_me'],['#as-featured-on','as_featured_on'],['#xmaspackModal','xmaspack_2026'],['.jam-session','jam_session'],['.eruption-eddie','eruption_eddie'],['#let-em-know','let_em_know'],['.hl-bonus','jingle_bell_remix'],['.hl-guest','tesla_tim_songs'],['#holiday-shows','holiday_light_shows'],['#zeebeav-method','zeebeav_method_book'],['#gimme-dat','gimme_dat'],['#lab-tested','tlgen_blackbox'],['#cyberfest','cyberfest'],['.hero-main','hero'],['#howto','how_to'],['#tank','latest_sequences'],['#watch','top10_youtube'],['#download','free_light_shows'],['#learn','learn'],['#shop','shop'],['#lab','tank_lab'],['#inside-lab','inside_lab'],['#follow','follow'],['header','header_nav'],['footer','footer']];
     function cardName(a){for(var i=0;i<CARDS.length;i++){if(a.closest(CARDS[i][0]))return CARDS[i][1];}return null;}
     document.addEventListener('click',function(e){
       var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
