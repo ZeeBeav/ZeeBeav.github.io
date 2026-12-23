@@ -764,30 +764,14 @@
       .sbm-art img { max-height:340px; }
       .sbm-side h3 { font-size:1.25rem; }
     }
-    /* ZBTV SHOW #100 FEATURE 2026-12-20 (staged preview, not pushed) */
-    .hero-grid > #zbtv-show-100 { grid-column:1 / -1; order:2; width:100%; margin:8px 0 2px; scroll-margin-top:72px; position:relative; overflow:hidden;
-      background:
-        radial-gradient(circle at 88% 12%, rgba(0,229,255,.22), transparent 42%),
-        radial-gradient(circle at 8% 92%, rgba(255,42,133,.26), transparent 45%),
-        linear-gradient(160deg, rgba(255,214,0,.10), rgba(14,12,18,.95) 58%);
-      border:2.5px solid #FFD600; box-shadow:7px 7px 0 #FF2A85, 0 0 28px rgba(0,229,255,.22); }
-    #zbtv-show-100::before { content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
-      background-image: radial-gradient(rgba(0,229,255,.20) 1.4px, transparent 1.8px); background-size:12px 12px;
-      -webkit-mask-image:linear-gradient(225deg, #000 0%, transparent 45%); mask-image:linear-gradient(225deg, #000 0%, transparent 45%); }
-    #zbtv-show-100 > * { position:relative; z-index:1; }
-    #zbtv-show-100 .zbtv-badges { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:0 0 12px; }
-    #zbtv-show-100 .zbtv-yo { display:inline-block; transform:rotate(-7deg); background:#FF2A85; color:#fff; font-weight:900; font-style:italic; font-size:1.25rem; line-height:1; letter-spacing:.02em; padding:7px 12px 8px; border:3px solid #fff; border-radius:9px; box-shadow:4px 4px 0 #000; text-shadow:2px 2px 0 #000; }
-    #zbtv-show-100 .zbtv-logo { display:inline-block; transform:rotate(-3deg); background:#FFD600; color:#0a0a0a; font-weight:900; font-style:italic; font-size:1.7rem; line-height:1; letter-spacing:.03em; padding:6px 14px 8px; border:3px solid #000; border-radius:6px; box-shadow:5px 5px 0 #00E5FF, 5px 5px 0 2px #000; }
-    #zbtv-show-100 .zbtv-100 { display:inline-block; transform:rotate(2deg); background:#00E5FF; color:#0a0a0a; font-weight:900; font-size:1rem; line-height:1; letter-spacing:.04em; text-transform:uppercase; padding:7px 11px 8px; border:3px solid #000; border-radius:6px; box-shadow:4px 4px 0 #FF2A85; }
-    #zbtv-show-100 h2 { color:#fff; }
-    #zbtv-show-100 .zbtv-art { display:flex; align-items:center; justify-content:center; width:100%; margin-top:14px; }
-    #zbtv-show-100 .zbtv-art picture { display:contents; }
-    #zbtv-show-100 .zbtv-art img { display:block; width:auto; height:auto; max-width:100%; max-height:440px; border-radius:10px; border:3px solid #000; box-shadow:6px 6px 0 #FFD600, 6px 6px 0 2px #000; transform:rotate(1.2deg); }
-    #zbtv-show-100 .zbtv-cars { margin:0 0 12px; color:#00E5FF; font-size:.92rem; font-weight:650; }
-    #zbtv-show-100 .zbtv-soon { display:inline-flex; align-items:center; justify-content:center; padding:9px 14px; border:2px dashed #FFD600; border-radius:999px; color:#FFD600; font-weight:800; font-size:.92rem; line-height:1.2; background:rgba(0,0,0,.35); box-shadow:3px 3px 0 rgba(255,42,133,.85); }
-    @media (min-width:901px) { #zbtv-show-100 { grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr); } #zbtv-show-100 .zbtv-art { margin-top:0; } #zbtv-show-100 .zbtv-art img { max-height:460px; } }
-    @media (max-width:900px) { #zbtv-show-100 .zbtv-art img { max-height:380px; } }
-    @media (max-width:420px) { #zbtv-show-100 .zbtv-logo { font-size:1.45rem; } #zbtv-show-100 .zbtv-yo { font-size:1.1rem; } }
+    /* CLINT EASTWOOD 2026-12-23 */
+    .hero-grid > #clint-eastwood { grid-column:1 / -1; order:2; width:100%; margin:8px 0 2px; scroll-margin-top:72px; }
+    #clint-eastwood .ce-art { display:flex; align-items:center; justify-content:center; width:100%; margin-top:14px; }
+    #clint-eastwood .ce-art picture { display:contents; }
+    #clint-eastwood .ce-art img { display:block; width:auto; height:auto; max-width:100%; max-height:420px; border-radius:12px; border:1px solid rgba(245,230,163,.45); box-shadow:0 6px 18px rgba(0,0,0,.55); }
+    #clint-eastwood .ce-cars { margin:0 0 12px; color:#7AD1FF; font-size:.92rem; font-weight:650; }
+    @media (min-width:901px) { #clint-eastwood { grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr); } #clint-eastwood .ce-art { margin-top:0; } #clint-eastwood .ce-art img { max-height:440px; } }
+    @media (max-width:900px) { #clint-eastwood .ce-art img { max-height:360px; } }
     /* FOOL'S GOLD FEATURE 2026-12-19 (staged preview, not pushed) */
     .hero-grid > #fools-gold { grid-column:1 / -1; order:2; width:100%; margin:8px 0 2px; scroll-margin-top:72px; }
     #fools-gold .fg-art { display:flex; align-items:center; justify-content:center; width:100%; margin-top:14px; }
@@ -846,7 +830,7 @@
         <p><span class="promise-pill">Every show is free · No paywall · No account required</span></p>
         <div class="btns">
           <a class="btn btn-gold" href="https://www.patreon.com/ZeeBeav" target="_blank" rel="noopener" data-download="patreon">Download Free Shows</a>
-          <a class="btn btn-blue btn-catalog" href="/shows.html#catalog">Browse all 97 unique shows <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-blue btn-catalog" href="/shows.html#catalog">Browse all 98 unique shows <span aria-hidden="true">&rarr;</span></a>
           <a class="btn btn-blue" href="/shows.html">Watch the Shows</a>
           <a class="btn btn-book" href="/TZM/?from=hero">Get the Book</a>
         </div>
@@ -856,22 +840,21 @@
         <p class="meta">Marietta, GA · Husband, dad of 2 · <a href="#lab">Meet TANK</a> · <a href="#inside-lab">Look INSIDE The Lab!</a></p>
 
         </div>
-        <!-- ZBTV SHOW #100 FEATURE 2026-12-20 (staged preview, not pushed) -->
-        <article class="cf-promo" id="zbtv-show-100" aria-labelledby="zbtvHead">
+        <!-- CLINT EASTWOOD 2026-12-23 -->
+        <article class="cf-promo" id="clint-eastwood" aria-labelledby="ceHead">
           <div class="cf-info">
-            <p class="zbtv-badges"><span class="zbtv-yo">YO!</span> <span class="zbtv-logo">ZBTV</span> <span class="zbtv-100">Show #100</span></p>
-            <h2 id="zbtvHead">Shake Your Rump</h2>
+            <p class="cf-flag">&#9733; New release</p>
+            <h2 id="ceHead">Gorillaz ~ Clint Eastwood</h2>
             <p class="cf-when">Just dropped &middot; Free download</p>
-            <p class="cf-copy">Free Tesla light show by ZeeBeav, ZBTV style. Plug it in and light it up.</p>
-            <p class="zbtv-cars">S3XY &middot; Juniper &middot; Cybertruck</p>
+            <p class="cf-copy">Free Tesla light show by ZeeBeav. Plug it in and light it up.</p>
+            <p class="ce-cars">S3XY &middot; Juniper &middot; Cybertruck</p>
             <div class="cf-btns">
-              <a class="btn btn-gold" href="https://github.com/ZeeBeav/ZeeBeav.github.io/releases/download/shake-your-rump-2026/ZeeBeav_ShakeYourRump.zip" download="ZeeBeav_ShakeYourRump.zip" data-zbtv="shake_your_rump">Free download &middot; 12.6 MB ZIP</a>
-              <a class="btn btn-ghost" data-zbtv="shake_your_rump" href="https://youtu.be/NmgrWY5XACI" target="_blank" rel="noopener">Watch on YouTube</a>
+              <a class="btn btn-gold" href="https://github.com/ZeeBeav/ZeeBeav.github.io/releases/download/clint-eastwood-2026/ZeeBeav_ClintEastwood.zip" download="ZeeBeav_ClintEastwood.zip" data-ce="clint_eastwood">Free download &middot; 24.5 MB ZIP</a>
             </div>
           </div>
-          <div class="zbtv-art"><picture><source srcset="/assets/zbtv-show100-cover.webp" type="image/webp"><img src="/assets/zbtv-show100-cover.jpg" width="720" height="960" alt="YO! ZBTV Show #100: Shake Your Rump, 90s TV style cover art" decoding="async" /></picture></div>
+          <div class="ce-art"><picture><source srcset="/assets/clint-eastwood-cover.webp" type="image/webp"><img src="/assets/clint-eastwood-cover.jpg" width="250" height="244" alt="Gorillaz ~ Clint Eastwood cover art" decoding="async" /></picture></div>
         </article>
-        <!-- /ZBTV SHOW #100 FEATURE -->
+        <!-- /CLINT EASTWOOD -->
         <!-- FOOL'S GOLD FEATURE 2026-12-19 (staged preview, not pushed) -->
         <article class="cf-promo" id="fools-gold" aria-labelledby="fgHead">
           <div class="cf-info">
@@ -1404,7 +1387,7 @@
   <script>
   /* GA4 outbound click tracking + card_name + scroll depth (2026-12-15) */
   (function(){
-    var CARDS=[['#zbtv-show-100','zbtv_show_100'],['#fools-gold','fools_gold'],['#stand-by-me','stand_by_me'],['#as-featured-on','as_featured_on'],['#xmaspackModal','xmaspack_2026'],['.jam-session','jam_session'],['.eruption-eddie','eruption_eddie'],['#let-em-know','let_em_know'],['.hl-bonus','jingle_bell_remix'],['.hl-guest','tesla_tim_songs'],['#holiday-shows','holiday_light_shows'],['#zeebeav-method','zeebeav_method_book'],['#gimme-dat','gimme_dat'],['#lab-tested','tlgen_blackbox'],['#cyberfest','cyberfest'],['.hero-main','hero'],['#howto','how_to'],['#tank','latest_sequences'],['#watch','top10_youtube'],['#download','free_light_shows'],['#learn','learn'],['#shop','shop'],['#lab','tank_lab'],['#inside-lab','inside_lab'],['#follow','follow'],['header','header_nav'],['footer','footer']];
+    var CARDS=[['#clint-eastwood','clint_eastwood'],['#fools-gold','fools_gold'],['#stand-by-me','stand_by_me'],['#as-featured-on','as_featured_on'],['#xmaspackModal','xmaspack_2026'],['.jam-session','jam_session'],['.eruption-eddie','eruption_eddie'],['#let-em-know','let_em_know'],['.hl-bonus','jingle_bell_remix'],['.hl-guest','tesla_tim_songs'],['#holiday-shows','holiday_light_shows'],['#zeebeav-method','zeebeav_method_book'],['#gimme-dat','gimme_dat'],['#lab-tested','tlgen_blackbox'],['#cyberfest','cyberfest'],['.hero-main','hero'],['#howto','how_to'],['#tank','latest_sequences'],['#watch','top10_youtube'],['#download','free_light_shows'],['#learn','learn'],['#shop','shop'],['#lab','tank_lab'],['#inside-lab','inside_lab'],['#follow','follow'],['header','header_nav'],['footer','footer']];
     function cardName(a){for(var i=0;i<CARDS.length;i++){if(a.closest(CARDS[i][0]))return CARDS[i][1];}return null;}
     document.addEventListener('click',function(e){
       var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
@@ -1419,7 +1402,7 @@
       if(card)p.card_name=card;
       var sbm=a.getAttribute('data-sbm'); if(sbm){p.card_name='stand_by_me'; p.show_name=sbm;}
       var fg=a.getAttribute('data-fg'); if(fg){p.card_name='fools_gold'; p.show_name=fg;}
-      var zb=a.getAttribute('data-zbtv'); if(zb){p.card_name='zbtv_show_100'; p.show_name=zb;}
+      var ce=a.getAttribute('data-ce'); if(ce){p.card_name='clint_eastwood'; p.show_name=ce;}
       if(ev){gtag('event',ev,p);}
       else if(card){gtag('event','card_click',p);}
     },true);
