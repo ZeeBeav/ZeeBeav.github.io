@@ -726,6 +726,15 @@
     .xpm-close { position:absolute; top:10px; right:10px; display:grid; place-items:center; width:40px; height:40px; border-radius:50%; border:1px solid rgba(245,230,163,.6); background:rgba(0,0,0,.55); color:#F5E6A3; font-size:1.6rem; line-height:1; cursor:pointer; padding:0; }
     .xpm-close:hover { background:rgba(0,0,0,.85); border-color:#F5E6A3; }
     html.xpm-lock, html.xpm-lock body { overflow:hidden; }
+    /* LIGHTS BURN DIMMER 2026-12-24 (staged preview, not pushed) */
+    .hero-grid > #lights-burn-dimmer { grid-column:1 / -1; order:2; width:100%; margin:8px 0 2px; scroll-margin-top:72px; }
+    #lights-burn-dimmer .lbd-art { display:flex; align-items:center; justify-content:center; width:100%; margin-top:14px; }
+    #lights-burn-dimmer .lbd-art picture { display:contents; }
+    #lights-burn-dimmer .lbd-art img { display:block; width:auto; height:auto; max-width:100%; max-height:420px; border-radius:12px; border:1px solid rgba(245,230,163,.45); box-shadow:0 6px 18px rgba(0,0,0,.55); }
+    #lights-burn-dimmer .lbd-cars { margin:0 0 12px; color:#7AD1FF; font-size:.92rem; font-weight:650; }
+    #lights-burn-dimmer .lbd-vote { margin:0 0 10px; color:#F5E6A3; font-weight:700; }
+    @media (min-width:901px) { #lights-burn-dimmer { grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr); } #lights-burn-dimmer .lbd-art { margin-top:0; } #lights-burn-dimmer .lbd-art img { max-height:440px; } }
+    @media (max-width:900px) { #lights-burn-dimmer .lbd-art img { max-height:360px; } }
     /* WONDERWALL 2026-12-23 (staged preview, not pushed) */
     .hero-grid > #wonderwall { grid-column:1 / -1; order:2; width:100%; margin:8px 0 2px; scroll-margin-top:72px; }
     #wonderwall .ww-art { display:flex; align-items:center; justify-content:center; width:100%; margin-top:14px; }
@@ -791,7 +800,7 @@
         <p><span class="promise-pill">Every show is free · No paywall · No account required</span></p>
         <div class="btns">
           <a class="btn btn-gold" href="https://www.patreon.com/ZeeBeav" target="_blank" rel="noopener" data-download="patreon">Download Free Shows</a>
-          <a class="btn btn-blue btn-catalog" href="/shows.html#catalog">Browse all 99 unique shows <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-blue btn-catalog" href="/shows.html#catalog">Browse all 100 unique shows <span aria-hidden="true">&rarr;</span></a>
           <a class="btn btn-blue" href="/shows.html">Watch the Shows</a>
           <a class="btn btn-book" href="/TZM/?from=hero">Get the Book</a>
         </div>
@@ -801,12 +810,29 @@
         <p class="meta">Marietta, GA · Husband, dad of 2 · <a href="#lab">Meet TANK</a> · <a href="#inside-lab">Look INSIDE The Lab!</a></p>
 
         </div>
+        <!-- LIGHTS BURN DIMMER 2026-12-24 (staged preview, not pushed) -->
+        <article class="cf-promo" id="lights-burn-dimmer" aria-labelledby="lbdHead">
+          <div class="cf-info">
+            <p class="cf-flag">&#9733; New release</p>
+            <h2 id="lbdHead">Fred again.. &amp; Jamie T ~ Lights Burn Dimmer</h2>
+            <p class="cf-when">Just dropped &middot; Free download</p>
+            <p class="lbd-vote">Our EDM Song of the Year Grammy vote</p>
+            <p class="cf-copy">Free Tesla light show by ZeeBeav. Plug it in and light it up.</p>
+            <p class="lbd-cars">S3XY &middot; Juniper &middot; Cybertruck</p>
+            <div class="cf-btns">
+              <a class="btn btn-gold" href="https://github.com/ZeeBeav/ZeeBeav.github.io/releases/download/lights-burn-dimmer-2026/ZeeBeav_LightsBurnDimmer.zip" download="ZeeBeav_LightsBurnDimmer.zip" data-lbd="lights_burn_dimmer">Free download &middot; 39.4 MB ZIP</a>
+              <!-- LBD WATCH: video https://youtu.be/sqNdDTfHdeE -->
+              <a class="btn btn-ghost" data-lbd="lights_burn_dimmer" href="https://youtu.be/sqNdDTfHdeE" target="_blank" rel="noopener">Watch on YouTube</a>
+            </div>
+          </div>
+          <div class="lbd-art"><picture><source srcset="/assets/lights-burn-dimmer-cover.webp" type="image/webp"><img src="/assets/lights-burn-dimmer-cover.jpg" width="554" height="554" alt="Fred again.. &amp; Jamie T ~ Lights Burn Dimmer cover art" decoding="async" /></picture></div>
+        </article>
+        <!-- /LIGHTS BURN DIMMER -->
         <!-- WONDERWALL 2026-12-23 (staged preview, not pushed) -->
         <article class="cf-promo" id="wonderwall" aria-labelledby="wwHead">
           <div class="cf-info">
-            <p class="cf-flag">&#9733; New release</p>
             <h2 id="wwHead">Stephen Wilson Jr. ~ Wonderwall</h2>
-            <p class="cf-when">Just dropped &middot; Free download</p>
+            <p class="cf-when">Free download</p>
             <p class="cf-copy">Free Tesla light show by ZeeBeav. Plug it in and light it up.</p>
             <p class="ww-cars">S3XY &middot; Juniper &middot; Cybertruck</p>
             <div class="cf-btns">
@@ -1300,7 +1326,7 @@
   <script>
   /* GA4 outbound click tracking + card_name + scroll depth (2026-12-15) */
   (function(){
-    var CARDS=[['#wonderwall','wonderwall'],['#clint-eastwood','clint_eastwood'],['#as-featured-on','as_featured_on'],['#xmaspackModal','xmaspack_2026'],['.jam-session','jam_session'],['.eruption-eddie','eruption_eddie'],['.hl-bonus','jingle_bell_remix'],['.hl-guest','tesla_tim_songs'],['#holiday-shows','holiday_light_shows'],['#zeebeav-method','zeebeav_method_book'],['#gimme-dat','gimme_dat'],['#lab-tested','tlgen_blackbox'],['#cyberfest','cyberfest'],['.hero-main','hero'],['#howto','how_to'],['#tank','latest_sequences'],['#watch','top10_youtube'],['#download','free_light_shows'],['#learn','learn'],['#shop','shop'],['#lab','tank_lab'],['#inside-lab','inside_lab'],['#follow','follow'],['header','header_nav'],['footer','footer']];
+    var CARDS=[['#lights-burn-dimmer','lights_burn_dimmer'],['#wonderwall','wonderwall'],['#clint-eastwood','clint_eastwood'],['#as-featured-on','as_featured_on'],['#xmaspackModal','xmaspack_2026'],['.jam-session','jam_session'],['.eruption-eddie','eruption_eddie'],['.hl-bonus','jingle_bell_remix'],['.hl-guest','tesla_tim_songs'],['#holiday-shows','holiday_light_shows'],['#zeebeav-method','zeebeav_method_book'],['#gimme-dat','gimme_dat'],['#lab-tested','tlgen_blackbox'],['#cyberfest','cyberfest'],['.hero-main','hero'],['#howto','how_to'],['#tank','latest_sequences'],['#watch','top10_youtube'],['#download','free_light_shows'],['#learn','learn'],['#shop','shop'],['#lab','tank_lab'],['#inside-lab','inside_lab'],['#follow','follow'],['header','header_nav'],['footer','footer']];
     function cardName(a){for(var i=0;i<CARDS.length;i++){if(a.closest(CARDS[i][0]))return CARDS[i][1];}return null;}
     document.addEventListener('click',function(e){
       var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
@@ -1315,6 +1341,7 @@
       if(card)p.card_name=card;
       var ce=a.getAttribute('data-ce'); if(ce){p.card_name='clint_eastwood'; p.show_name=ce;}
       var ww=a.getAttribute('data-ww'); if(ww){p.card_name='wonderwall'; p.show_name=ww;}
+      var lbd=a.getAttribute('data-lbd'); if(lbd){p.card_name='lights_burn_dimmer'; p.show_name=lbd;}
       if(ev){gtag('event',ev,p);}
       else if(card){gtag('event','card_click',p);}
     },true);
